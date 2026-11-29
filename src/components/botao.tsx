@@ -8,7 +8,7 @@ import { Icone, type NomeIcone } from './icone';
 type Props = {
   titulo: string;
   onPress: () => void;
-  variante?: 'primaria' | 'secundaria' | 'perigo' | 'texto' | 'textoPerigo';
+  variante?: 'primaria' | 'secundaria' | 'perigo' | 'texto' | 'textoPerigo' | 'clara';
   tamanho?: 'md' | 'sm';
   desabilitado?: boolean;
   carregando?: boolean;
@@ -35,6 +35,7 @@ export function Botao({
     perigo: cores.erroSuave,
     texto: 'transparent',
     textoPerigo: 'transparent',
+    clara: cores.sobrePrimaria,
   }[variante];
   const texto = {
     primaria: cores.sobrePrimaria,
@@ -42,6 +43,7 @@ export function Botao({
     perigo: cores.erro,
     texto: cores.primaria,
     textoPerigo: cores.erro,
+    clara: cores.primaria,
   }[variante];
   const pequeno = tamanho === 'sm';
 

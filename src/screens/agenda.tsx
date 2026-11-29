@@ -1,16 +1,18 @@
 import { Pressable, ScrollView, Text, View } from 'react-native';
 
+import { Avatar } from '@/components/avatar';
 import { BlocoData } from '@/components/bloco-data';
 import { Botao } from '@/components/botao';
+import { CabecalhoTela } from '@/components/cabecalho-tela';
 import { EstadoVazio } from '@/components/estado-vazio';
 import { Grupo } from '@/components/grupo';
-import { ICONES, Icone } from '@/components/icone';
-import { TagCausa } from '@/components/tag-causa';
+import { ICONES, Icone, type NomeIcone } from '@/components/icone';
+import { Marca } from '@/components/marca';
 import { TituloSecao } from '@/components/titulo-secao';
 import { Raio, Sombra } from '@/constants/theme';
 import { useApp } from '@/contexto/app-contexto';
-import { contagemRegressiva } from '@/dominio/acoes';
-import { formatarDiaRelativo, formatarDuracao, formatarHora } from '@/dominio/formatacao';
+import { contagemRegressiva, nomeDaCausa } from '@/dominio/acoes';
+import { formatarDiaRelativo, formatarDuracao, formatarHoje, formatarHora, saudacao } from '@/dominio/formatacao';
 import { historicoDeHoras } from '@/dominio/horas';
 import { agendaDoVoluntario, type ItemAgenda } from '@/dominio/inscricoes';
 import { presencaDisponivel } from '@/dominio/presenca';
@@ -30,25 +32,55 @@ function podeConfirmar(item: ItemAgenda, agora: Date) {
   return !item.inscricao.presencaConfirmadaEm && presencaDisponivel(item.acao, agora);
 }
 
-function Numero({ valor, rotulo }: { valor: string; rotulo: string }) {
+function Indicador({
+  valor,
+  rotulo,
+  icone,
+  cor,
+  fundo,
+}: {
+  valor: string;
+  rotulo: string;
+  icone: NomeIcone;
+  cor: string;
+  fundo: string;
+}) {
   const cores = useCores();
   return (
-    <View style={{ flex: 1, gap: 2 }}>
-      <Text
+    <View
+      style={{
+        flex: 1,
+        backgroundColor: cores.superficie,
+        borderRadius: Raio.lg,
+        borderCurve: 'continuous',
+        boxShadow: Sombra.cartao,
+        padding: 16,
+        gap: 12,
+      }}>
+      <View
         style={{
-          color: cores.texto,
-          fontSize: 28,
-          fontWeight: '700',
-          letterSpacing: -0.8,
-          fontVariant: ['tabular-nums'],
+          width: 34,
+          height: 34,
+          borderRadius: 11,
+          borderCurve: 'continuous',
+          backgroundColor: fundo,
+          alignItems: 'center',
+          justifyContent: 'center',
         }}>
-        {valor}
-      </Text>
-      <Text style={{ color: cores.textoSecundario, fontSize: 13 }}>{rotulo}</Text>
+        <Icone nome={icone} cor={cor} tamanho={17} />
+      </View>
+      <View style={{ gap: 1 }}>
+        <Text
+          style={{ color: cores.texto, fontSize: 26, fontWeight: '700', letterSpacing: -0.8, fontVariant: ['tabular-nums'] }}>
+          {valor}
+        </Text>
+        <Text style={{ color: cores.textoSecundario, fontSize: 13 }}>{rotulo}</Text>
+      </View>
     </View>
   );
 }
 
+/** Cartão verde da marca com a ação mais próxima. */
 function ProximaAcao({
   item,
   agora,
@@ -64,27 +96,53 @@ function ProximaAcao({
   const contagem = contagemRegressiva(item.acao, agora);
   const quando = quandoE(item, agora);
   const confirmada = Boolean(item.inscricao.presencaConfirmadaEm);
+  const claro = cores.sobrePrimaria;
 
   return (
     <View
       style={{
-        backgroundColor: cores.superficie,
+        backgroundColor: cores.primaria,
         borderRadius: Raio.xl,
         borderCurve: 'continuous',
-        boxShadow: Sombra.cartao,
         overflow: 'hidden',
       }}>
+      {/* círculos decorativos discretos, para o cartão não ficar chapado */}
+      <View
+        pointerEvents="none"
+        style={{
+          position: 'absolute',
+          width: 220,
+          height: 220,
+          borderRadius: 110,
+          right: -70,
+          top: -90,
+          backgroundColor: claro,
+          opacity: 0.07,
+        }}
+      />
+      <View
+        pointerEvents="none"
+        style={{
+          position: 'absolute',
+          width: 120,
+          height: 120,
+          borderRadius: 60,
+          right: 40,
+          top: 70,
+          backgroundColor: claro,
+          opacity: 0.05,
+        }}
+      />
+
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`${item.acao.titulo}, ${quando}`}
         onPress={onAbrir}
-        style={({ pressed }) => ({
-          padding: 20,
-          gap: 14,
-          backgroundColor: pressed ? cores.superficieAlt : 'transparent',
-        })}>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-          <TagCausa causa={item.acao.causa} />
+        style={({ pressed }) => ({ padding: 20, gap: 16, opacity: pressed ? 0.85 : 1 })}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+          <Text style={{ color: claro, fontSize: 13, fontWeight: '600', opacity: 0.8 }}>
+            {nomeDaCausa(item.acao.causa)}
+          </Text>
           {contagem ? (
             <View
               style={{
@@ -94,29 +152,29 @@ function ProximaAcao({
                 paddingHorizontal: 10,
                 paddingVertical: 5,
                 borderRadius: Raio.pill,
-                backgroundColor: cores.primariaSuave,
+                backgroundColor: cores.destaqueSuave,
               }}>
-              <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: cores.primaria }} />
-              <Text style={{ color: cores.primaria, fontSize: 13, fontWeight: '600' }}>{contagem}</Text>
+              <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: cores.destaque }} />
+              <Text style={{ color: cores.destaque, fontSize: 13, fontWeight: '700' }}>{contagem}</Text>
             </View>
           ) : null}
         </View>
 
         <View style={{ gap: 4 }}>
-          <Text style={{ color: cores.texto, fontSize: 22, fontWeight: '700', letterSpacing: -0.4, lineHeight: 28 }}>
+          <Text style={{ color: claro, fontSize: 24, fontWeight: '700', letterSpacing: -0.6, lineHeight: 30 }}>
             {item.acao.titulo}
           </Text>
-          <Text style={{ color: cores.textoSecundario, fontSize: 15 }}>{item.ong?.nome}</Text>
+          <Text style={{ color: claro, fontSize: 15, opacity: 0.75 }}>{item.ong?.nome}</Text>
         </View>
 
-        <View style={{ flexDirection: 'row', gap: 20 }}>
+        <View style={{ flexDirection: 'row', gap: 18 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-            <Icone nome={ICONES.relogio} cor={cores.textoSecundario} tamanho={14} />
-            <Text style={{ color: cores.texto, fontSize: 14, fontWeight: '500' }}>{quando}</Text>
+            <Icone nome={ICONES.relogio} cor={claro} tamanho={14} />
+            <Text style={{ color: claro, fontSize: 14, fontWeight: '600' }}>{quando}</Text>
           </View>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 1 }}>
-            <Icone nome={ICONES.local} cor={cores.textoSecundario} tamanho={14} />
-            <Text numberOfLines={1} style={{ flexShrink: 1, color: cores.texto, fontSize: 14, fontWeight: '500' }}>
+            <Icone nome={ICONES.local} cor={claro} tamanho={14} />
+            <Text numberOfLines={1} style={{ flexShrink: 1, color: claro, fontSize: 14, fontWeight: '600' }}>
               {item.acao.local.split(',')[0]}
             </Text>
           </View>
@@ -125,12 +183,12 @@ function ProximaAcao({
 
       {podeConfirmar(item, agora) ? (
         <View style={{ paddingHorizontal: 20, paddingBottom: 20 }}>
-          <Botao titulo="Confirmar presença" icone={ICONES.qrcode} onPress={onConfirmar} />
+          <Botao titulo="Confirmar presença" variante="clara" icone={ICONES.qrcode} onPress={onConfirmar} />
         </View>
       ) : confirmada ? (
         <View style={{ paddingHorizontal: 20, paddingBottom: 18, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-          <Icone nome={ICONES.check} cor={cores.sucesso} tamanho={16} />
-          <Text style={{ color: cores.sucesso, fontSize: 14, fontWeight: '600' }}>Presença confirmada</Text>
+          <Icone nome={ICONES.check} cor={claro} tamanho={16} />
+          <Text style={{ color: claro, fontSize: 14, fontWeight: '600' }}>Presença confirmada</Text>
         </View>
       ) : null}
     </View>
@@ -190,57 +248,67 @@ export function Agenda({ onAbrirAcao, onConfirmarPresenca, onExplorar }: Props) 
   const itens = agendaDoVoluntario(estado, momento);
   const horas = historicoDeHoras(estado);
   const [proxima, ...demais] = itens;
+  const primeiroNome = estado.voluntario.nome.trim().split(/\s+/)[0];
+  const ola = primeiroNome ? `${saudacao(momento)}, ${primeiroNome}` : saudacao(momento);
 
   return (
     <ScrollView
       style={{ backgroundColor: cores.fundo }}
       contentInsetAdjustmentBehavior="automatic"
       contentContainerStyle={{ padding: 16, gap: 28, paddingBottom: 48 }}>
-      <View
-        style={{
-          flexDirection: 'row',
-          backgroundColor: cores.superficie,
-          borderRadius: Raio.lg,
-          borderCurve: 'continuous',
-          boxShadow: Sombra.cartao,
-          paddingVertical: 16,
-          paddingHorizontal: 20,
-          gap: 16,
-        }}>
-        <Numero valor={formatarDuracao(horas.totalMin)} rotulo="horas voluntárias" />
-        <View style={{ width: 1, backgroundColor: cores.borda }} />
-        <Numero valor={String(itens.length)} rotulo={itens.length === 1 ? 'ação agendada' : 'ações agendadas'} />
+      <CabecalhoTela
+        esquerda={<Marca />}
+        direita={<Avatar nome={estado.voluntario.nome || 'Voluntário'} tamanho={36} />}
+        sobretitulo={formatarHoje(momento)}
+        titulo={ola}
+      />
+
+      {proxima ? (
+        <View style={{ gap: 12 }}>
+          <TituloSecao texto="Próxima ação" />
+          <ProximaAcao
+            item={proxima}
+            agora={momento}
+            onAbrir={() => onAbrirAcao(proxima.acao.id)}
+            onConfirmar={() => onConfirmarPresenca(proxima.acao.id)}
+          />
+        </View>
+      ) : null}
+
+      <View style={{ flexDirection: 'row', gap: 12 }}>
+        <Indicador
+          valor={formatarDuracao(horas.totalMin)}
+          rotulo="horas voluntárias"
+          icone={ICONES.certificado}
+          cor={cores.destaque}
+          fundo={cores.destaqueSuave}
+        />
+        <Indicador
+          valor={String(itens.length)}
+          rotulo={itens.length === 1 ? 'ação agendada' : 'ações agendadas'}
+          icone={ICONES.calendario}
+          cor={cores.primaria}
+          fundo={cores.primariaSuave}
+        />
       </View>
 
       {proxima ? (
-        <>
+        demais.length > 0 ? (
           <View style={{ gap: 12 }}>
-            <TituloSecao texto="Próxima ação" />
-            <ProximaAcao
-              item={proxima}
-              agora={momento}
-              onAbrir={() => onAbrirAcao(proxima.acao.id)}
-              onConfirmar={() => onConfirmarPresenca(proxima.acao.id)}
-            />
+            <TituloSecao texto="Depois" />
+            <Grupo recuo={80}>
+              {demais.map((item) => (
+                <LinhaAgenda
+                  key={item.acao.id}
+                  item={item}
+                  agora={momento}
+                  onAbrir={() => onAbrirAcao(item.acao.id)}
+                  onConfirmar={() => onConfirmarPresenca(item.acao.id)}
+                />
+              ))}
+            </Grupo>
           </View>
-
-          {demais.length > 0 ? (
-            <View style={{ gap: 12 }}>
-              <TituloSecao texto="Depois" />
-              <Grupo recuo={80}>
-                {demais.map((item) => (
-                  <LinhaAgenda
-                    key={item.acao.id}
-                    item={item}
-                    agora={momento}
-                    onAbrir={() => onAbrirAcao(item.acao.id)}
-                    onConfirmar={() => onConfirmarPresenca(item.acao.id)}
-                  />
-                ))}
-              </Grupo>
-            </View>
-          ) : null}
-        </>
+        ) : null
       ) : (
         <EstadoVazio
           icone={ICONES.calendario}

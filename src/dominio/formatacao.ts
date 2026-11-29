@@ -67,3 +67,25 @@ export function aplicarMascaraHora(texto: string): string {
   if (numeros.length <= 2) return numeros;
   return `${numeros.slice(0, 2)}:${numeros.slice(2)}`;
 }
+
+const DIAS_POR_EXTENSO = [
+  'domingo',
+  'segunda-feira',
+  'terça-feira',
+  'quarta-feira',
+  'quinta-feira',
+  'sexta-feira',
+  'sábado',
+];
+
+export function saudacao(agora: Date): string {
+  const hora = agora.getHours();
+  if (hora >= 5 && hora < 12) return 'Bom dia';
+  if (hora >= 12 && hora < 18) return 'Boa tarde';
+  return 'Boa noite';
+}
+
+/** "terça-feira, 1 de dezembro" */
+export function formatarHoje(agora: Date): string {
+  return `${DIAS_POR_EXTENSO[agora.getDay()]}, ${agora.getDate()} de ${MESES[agora.getMonth()]}`;
+}
