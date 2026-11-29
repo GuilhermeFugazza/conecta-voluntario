@@ -1,0 +1,28 @@
+FAIL src/dominio/acoes.test.ts
+  ● Test suite failed to run
+
+    Cannot find module './acoes' from 'src/dominio/acoes.test.ts'
+
+    However, Jest was able to find:
+    	'./acoes.test.ts'
+
+    You might want to include a file extension in your import, or update your 'moduleFileExtensions', which is currently ['js', 'mjs', 'cjs', 'jsx', 'ts', 'mts', 'cts', 'tsx', 'json', 'node'].
+
+    See https://jestjs.io/docs/configuration#modulefileextensions-arraystring
+
+      1 | import { umaAcao, umaInscricao } from '@/testes/fabricas';
+      2 |
+    > 3 | import { filtrarAcoesDisponiveis, fimDaAcao, nomeDaCausa, situacaoDaAcao, vagasRestantes } from './acoes';
+        | ^
+      4 |
+      5 | const ongs = [
+      6 |   { id: 'ong-1', nome: 'Associação Mar Limpo', cidade: 'Itajaí' },
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:1031:11)
+      at Object.require (src/dominio/acoes.test.ts:3:1)
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        0.842 s
+Ran all test suites matching src/dominio/acoes.test.ts.
