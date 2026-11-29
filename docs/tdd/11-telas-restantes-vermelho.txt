@@ -1,0 +1,190 @@
+FAIL src/screens/painel-ong.test.tsx
+  ● Test suite failed to run
+
+    Cannot find module './painel-ong' from 'src/screens/painel-ong.test.tsx'
+
+    However, Jest was able to find:
+    	'./painel-ong.test.tsx'
+
+    You might want to include a file extension in your import, or update your 'moduleFileExtensions', which is currently ['js', 'mjs', 'cjs', 'jsx', 'ts', 'mts', 'cts', 'tsx', 'json', 'node'].
+
+    See https://jestjs.io/docs/configuration#modulefileextensions-arraystring
+
+      4 | import { AGORA_PADRAO, renderComApp } from '@/testes/render-com-app';
+      5 |
+    > 6 | import { PainelOng } from './painel-ong';
+        | ^
+      7 |
+      8 | const estadoOng = { ...criarEstadoInicial(AGORA_PADRAO), perfil: 'ong' as const };
+      9 |
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:1031:11)
+      at Object.require (src/screens/painel-ong.test.tsx:6:1)
+
+FAIL src/screens/gerenciar-acao.test.tsx
+  ● Test suite failed to run
+
+    Cannot find module './gerenciar-acao' from 'src/screens/gerenciar-acao.test.tsx'
+
+    However, Jest was able to find:
+    	'./gerenciar-acao.test.tsx'
+
+    You might want to include a file extension in your import, or update your 'moduleFileExtensions', which is currently ['js', 'mjs', 'cjs', 'jsx', 'ts', 'mts', 'cts', 'tsx', 'json', 'node'].
+
+    See https://jestjs.io/docs/configuration#modulefileextensions-arraystring
+
+      4 | import { AGORA_PADRAO, renderComApp } from '@/testes/render-com-app';
+      5 |
+    > 6 | import { GerenciarAcao } from './gerenciar-acao';
+        | ^
+      7 |
+      8 | const estadoOng = { ...criarEstadoInicial(AGORA_PADRAO), perfil: 'ong' as const };
+      9 |
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:1031:11)
+      at Object.require (src/screens/gerenciar-acao.test.tsx:6:1)
+
+FAIL src/screens/minhas-horas.test.tsx
+  ● Test suite failed to run
+
+    Cannot find module './minhas-horas' from 'src/screens/minhas-horas.test.tsx'
+
+    However, Jest was able to find:
+    	'./minhas-horas.test.tsx'
+
+    You might want to include a file extension in your import, or update your 'moduleFileExtensions', which is currently ['js', 'mjs', 'cjs', 'jsx', 'ts', 'mts', 'cts', 'tsx', 'json', 'node'].
+
+    See https://jestjs.io/docs/configuration#modulefileextensions-arraystring
+
+      4 | import { AGORA_PADRAO, renderComApp } from '@/testes/render-com-app';
+      5 |
+    > 6 | import { MinhasHoras } from './minhas-horas';
+        | ^
+      7 |
+      8 | describe('minhas horas', () => {
+      9 |   it('mostra o total de horas e as participações', async () => {
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:1031:11)
+      at Object.require (src/screens/minhas-horas.test.tsx:6:1)
+
+FAIL src/screens/agenda.test.tsx
+  ● Test suite failed to run
+
+    Cannot find module './agenda' from 'src/screens/agenda.test.tsx'
+
+    However, Jest was able to find:
+    	'./agenda.test.tsx'
+
+    You might want to include a file extension in your import, or update your 'moduleFileExtensions', which is currently ['js', 'mjs', 'cjs', 'jsx', 'ts', 'mts', 'cts', 'tsx', 'json', 'node'].
+
+    See https://jestjs.io/docs/configuration#modulefileextensions-arraystring
+
+      4 | import { AGORA_PADRAO, renderComApp } from '@/testes/render-com-app';
+      5 |
+    > 6 | import { Agenda } from './agenda';
+        | ^
+      7 |
+      8 | const props = { onAbrirAcao: jest.fn(), onConfirmarPresenca: jest.fn(), onExplorar: jest.fn() };
+      9 |
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:1031:11)
+      at Object.require (src/screens/agenda.test.tsx:6:1)
+
+FAIL src/screens/nova-acao.test.tsx
+  ● Test suite failed to run
+
+    Cannot find module './nova-acao' from 'src/screens/nova-acao.test.tsx'
+
+    However, Jest was able to find:
+    	'./nova-acao.test.tsx'
+
+    You might want to include a file extension in your import, or update your 'moduleFileExtensions', which is currently ['js', 'mjs', 'cjs', 'jsx', 'ts', 'mts', 'cts', 'tsx', 'json', 'node'].
+
+    See https://jestjs.io/docs/configuration#modulefileextensions-arraystring
+
+      4 | import { AGORA_PADRAO, renderComApp } from '@/testes/render-com-app';
+      5 |
+    > 6 | import { NovaAcao } from './nova-acao';
+        | ^
+      7 |
+      8 | const estadoOng = { ...criarEstadoInicial(AGORA_PADRAO), perfil: 'ong' as const };
+      9 |
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:1031:11)
+      at Object.require (src/screens/nova-acao.test.tsx:6:1)
+
+FAIL src/screens/confirmar-presenca.test.tsx
+  ● Test suite failed to run
+
+    Cannot find module './confirmar-presenca' from 'src/screens/confirmar-presenca.test.tsx'
+
+    However, Jest was able to find:
+    	'./confirmar-presenca.test.tsx'
+
+    You might want to include a file extension in your import, or update your 'moduleFileExtensions', which is currently ['js', 'mjs', 'cjs', 'jsx', 'ts', 'mts', 'cts', 'tsx', 'json', 'node'].
+
+    See https://jestjs.io/docs/configuration#modulefileextensions-arraystring
+
+      4 | import { AGORA_PADRAO, renderComApp } from '@/testes/render-com-app';
+      5 |
+    > 6 | import { ConfirmarPresenca } from './confirmar-presenca';
+        | ^
+      7 |
+      8 | function estadoComCodigo(codigo?: string) {
+      9 |   const estado = { ...criarEstadoInicial(AGORA_PADRAO), perfil: 'voluntario' as const };
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:1031:11)
+      at Object.require (src/screens/confirmar-presenca.test.tsx:6:1)
+
+FAIL src/screens/certificado.test.tsx
+  ● Test suite failed to run
+
+    Cannot find module './certificado' from 'src/screens/certificado.test.tsx'
+
+    However, Jest was able to find:
+    	'./certificado.test.tsx'
+
+    You might want to include a file extension in your import, or update your 'moduleFileExtensions', which is currently ['js', 'mjs', 'cjs', 'jsx', 'ts', 'mts', 'cts', 'tsx', 'json', 'node'].
+
+    See https://jestjs.io/docs/configuration#modulefileextensions-arraystring
+
+       6 | import { AGORA_PADRAO, renderComApp } from '@/testes/render-com-app';
+       7 |
+    >  8 | import { TelaCertificado } from './certificado';
+         | ^
+       9 |
+      10 | const estado = {
+      11 |   ...criarEstadoInicial(AGORA_PADRAO),
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:1031:11)
+      at Object.require (src/screens/certificado.test.tsx:8:1)
+
+FAIL src/screens/perfil.test.tsx
+  ● Test suite failed to run
+
+    Cannot find module './perfil' from 'src/screens/perfil.test.tsx'
+
+    However, Jest was able to find:
+    	'./perfil.test.tsx'
+
+    You might want to include a file extension in your import, or update your 'moduleFileExtensions', which is currently ['js', 'mjs', 'cjs', 'jsx', 'ts', 'mts', 'cts', 'tsx', 'json', 'node'].
+
+    See https://jestjs.io/docs/configuration#modulefileextensions-arraystring
+
+      3 | import { renderComApp } from '@/testes/render-com-app';
+      4 |
+    > 5 | import { TelaPerfil } from './perfil';
+        | ^
+      6 |
+      7 | describe('perfil', () => {
+      8 |   it('atualiza o nome usado no certificado', async () => {
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:1031:11)
+      at Object.require (src/screens/perfil.test.tsx:5:1)
+
+
+Test Suites: 8 failed, 3 passed, 11 total
+Tests:       16 passed, 16 total
+Snapshots:   0 total
+Time:        1.747 s, estimated 4 s
+Ran all test suites matching src/screens.
