@@ -1,3 +1,4 @@
+import { formatarDuracao } from './formatacao';
 import { normalizar } from './texto';
 import type { Acao, Causa, Inscricao, Ong } from './tipos';
 
@@ -58,4 +59,17 @@ export function filtrarAcoesDisponiveis(
   });
 
   return ordenarPorInicio(filtradas);
+}
+
+const UM_DIA_MIN = 24 * 60;
+
+/** Texto curto para quando a ação está perto: "Começa em 23 min", "Acontecendo agora". */
+export function contagemRegressiva(acao: Acao, agora: Date): string | null {
+  const situacao = situacaoDaAcao(acao, agora);
+  if (situacao === 'acontecendo') return 'Acontecendo agora';
+  if (situacao === 'encerrada') return null;
+
+  const faltamMin = Math.ceil((new Date(acao.inicio).getTime() - agora.getTime()) / 60_000);
+  if (faltamMin >= UM_DIA_MIN) return null;
+  return `Começa em ${formatarDuracao(faltamMin)}`;
 }

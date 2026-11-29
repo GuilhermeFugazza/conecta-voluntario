@@ -11,8 +11,8 @@ type Props = {
 /** Etiqueta pequena, como "Lotada" ou "Inscrito". */
 export function Selo({ texto, cor, fundo }: Props) {
   return (
-    <View style={{ paddingHorizontal: 9, paddingVertical: 3, borderRadius: Raio.pill, backgroundColor: fundo }}>
-      <Text style={{ color: cor, fontSize: 12, fontWeight: '700' }}>{texto}</Text>
+    <View style={{ paddingHorizontal: 8, paddingVertical: 3, borderRadius: Raio.pill, backgroundColor: fundo }}>
+      <Text style={{ color: cor, fontSize: 12, fontWeight: '600' }}>{texto}</Text>
     </View>
   );
 }

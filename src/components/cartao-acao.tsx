@@ -1,11 +1,11 @@
 import { Pressable, Text, View } from 'react-native';
 
-import { Raio } from '@/constants/theme';
+import { Raio, Sombra } from '@/constants/theme';
 import { formatarDiaRelativo, formatarHora } from '@/dominio/formatacao';
 import type { Acao, Ong } from '@/dominio/tipos';
 import { useCores } from '@/hooks/use-cores';
 
-import { ICONES, Icone } from './icone';
+import { BlocoData } from './bloco-data';
 import { Selo } from './selo';
 import { TagCausa } from './tag-causa';
 
@@ -33,38 +33,37 @@ export function CartaoAcao({ acao, ong, vagas, inscrito, agora, onPress }: Props
       accessibilityLabel={`${acao.titulo}, ${ong?.nome ?? ''}, ${quando}`}
       onPress={onPress}
       style={({ pressed }) => ({
-        backgroundColor: cores.superficie,
+        flexDirection: 'row',
+        gap: 14,
+        backgroundColor: pressed ? cores.superficieAlt : cores.superficie,
         borderRadius: Raio.lg,
         borderCurve: 'continuous',
-        padding: 16,
-        gap: 10,
-        opacity: pressed ? 0.85 : 1,
-        boxShadow: '0 1px 3px rgba(16, 32, 28, 0.08)',
+        padding: 14,
+        boxShadow: Sombra.cartao,
       })}>
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-        <TagCausa causa={acao.causa} />
-        <View style={{ flexDirection: 'row', gap: 6 }}>
+      <BlocoData iso={acao.inicio} />
+      <View style={{ flex: 1, gap: 6 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+          <TagCausa causa={acao.causa} />
           {inscrito ? <Selo texto="Inscrito" cor={cores.sucesso} fundo={cores.sucessoSuave} /> : null}
-          <Selo
-            texto={textoDeVagas(vagas)}
-            cor={vagas === 0 ? cores.erro : cores.textoSecundario}
-            fundo={vagas === 0 ? cores.erroSuave : cores.superficieAlt}
-          />
         </View>
-      </View>
-      <View style={{ gap: 3 }}>
-        <Text style={{ color: cores.texto, fontSize: 17, fontWeight: '700' }}>{acao.titulo}</Text>
-        <Text style={{ color: cores.textoSecundario, fontSize: 14 }}>{ong?.nome}</Text>
-      </View>
-      <View style={{ flexDirection: 'row', gap: 16, flexWrap: 'wrap' }}>
-        <View style={{ flexDirection: 'row', gap: 5, alignItems: 'center' }}>
-          <Icone nome={ICONES.calendario} cor={cores.primaria} tamanho={14} />
-          <Text style={{ color: cores.texto, fontSize: 13, fontWeight: '500' }}>{quando}</Text>
-        </View>
-        <View style={{ flexDirection: 'row', gap: 5, alignItems: 'center', flexShrink: 1 }}>
-          <Icone nome={ICONES.local} cor={cores.primaria} tamanho={14} />
-          <Text numberOfLines={1} style={{ color: cores.texto, fontSize: 13, flexShrink: 1 }}>
-            {acao.local}
+        <Text numberOfLines={2} style={{ color: cores.texto, fontSize: 16, fontWeight: '600', letterSpacing: -0.2, lineHeight: 21 }}>
+          {acao.titulo}
+        </Text>
+        <Text numberOfLines={1} style={{ color: cores.textoSecundario, fontSize: 14 }}>
+          {ong?.nome}
+        </Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginTop: 2 }}>
+          <Text numberOfLines={1} style={{ flexShrink: 1, color: cores.textoSecundario, fontSize: 13 }}>
+            {`${quando} · ${acao.local.split(',')[0]}`}
+          </Text>
+          <Text
+            style={{
+              color: vagas === 0 ? cores.erro : vagas <= 3 ? cores.destaque : cores.textoSecundario,
+              fontSize: 13,
+              fontWeight: '600',
+            }}>
+            {textoDeVagas(vagas)}
           </Text>
         </View>
       </View>

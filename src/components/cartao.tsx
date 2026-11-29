@@ -1,6 +1,6 @@
 import { View, type ViewProps } from 'react-native';
 
-import { Raio } from '@/constants/theme';
+import { Raio, Sombra } from '@/constants/theme';
 import { useCores } from '@/hooks/use-cores';
 
 export function Cartao({ style, ...props }: ViewProps) {
@@ -14,7 +14,7 @@ export function Cartao({ style, ...props }: ViewProps) {
           borderCurve: 'continuous',
           padding: 16,
           gap: 12,
-          boxShadow: '0 1px 3px rgba(16, 32, 28, 0.08)',
+          boxShadow: Sombra.cartao,
         },
         style,
       ]}

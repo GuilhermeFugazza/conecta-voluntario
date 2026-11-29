@@ -15,7 +15,7 @@ export function Aviso({ tipo, texto }: Props) {
   const estilo = {
     erro: { fundo: cores.erroSuave, cor: cores.erro, icone: ICONES.alerta },
     sucesso: { fundo: cores.sucessoSuave, cor: cores.sucesso, icone: ICONES.check },
-    info: { fundo: cores.primariaSuave, cor: cores.primaria, icone: ICONES.sino },
+    info: { fundo: cores.superficie, cor: cores.textoSecundario, icone: ICONES.sino },
   }[tipo];
 
   return (
@@ -25,13 +25,14 @@ export function Aviso({ tipo, texto }: Props) {
         flexDirection: 'row',
         gap: 10,
         alignItems: 'center',
-        padding: 12,
+        paddingVertical: 13,
+        paddingHorizontal: 14,
         borderRadius: Raio.md,
         borderCurve: 'continuous',
         backgroundColor: estilo.fundo,
       }}>
-      <Icone nome={estilo.icone} cor={estilo.cor} tamanho={18} />
-      <Text selectable style={{ flex: 1, color: estilo.cor, fontSize: 14, fontWeight: '500' }}>
+      <Icone nome={estilo.icone} cor={estilo.cor} tamanho={17} />
+      <Text selectable style={{ flex: 1, color: estilo.cor, fontSize: 14, fontWeight: '500', lineHeight: 19 }}>
         {texto}
       </Text>
     </View>
