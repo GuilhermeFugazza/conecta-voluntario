@@ -1,0 +1,6 @@
+
+Test Suites: 2 passed, 2 total
+Tests:       14 passed, 14 total
+Snapshots:   0 total
+Time:        0.784 s
+Ran all test suites matching src/armazenamento|src/dados.
