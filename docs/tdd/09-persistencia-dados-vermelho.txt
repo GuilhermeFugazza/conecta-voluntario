@@ -1,0 +1,51 @@
+FAIL src/armazenamento/repositorio.test.ts
+  ● Test suite failed to run
+
+    Cannot find module './repositorio' from 'src/armazenamento/repositorio.test.ts'
+
+    However, Jest was able to find:
+    	'./repositorio.test.ts'
+
+    You might want to include a file extension in your import, or update your 'moduleFileExtensions', which is currently ['js', 'mjs', 'cjs', 'jsx', 'ts', 'mts', 'cts', 'tsx', 'json', 'node'].
+
+    See https://jestjs.io/docs/configuration#modulefileextensions-arraystring
+
+      1 | import { umEstado } from '@/testes/fabricas';
+      2 |
+    > 3 | import { criarRepositorio, type ArmazenamentoChaveValor } from './repositorio';
+        | ^
+      4 |
+      5 | function armazenamentoEmMemoria(): ArmazenamentoChaveValor & { dados: Map<string, string> } {
+      6 |   const dados = new Map<string, string>();
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:1031:11)
+      at Object.require (src/armazenamento/repositorio.test.ts:3:1)
+
+FAIL src/dados/estado-inicial.test.ts
+  ● Test suite failed to run
+
+    Cannot find module './estado-inicial' from 'src/dados/estado-inicial.test.ts'
+
+    However, Jest was able to find:
+    	'./estado-inicial.test.ts'
+
+    You might want to include a file extension in your import, or update your 'moduleFileExtensions', which is currently ['js', 'mjs', 'cjs', 'jsx', 'ts', 'mts', 'cts', 'tsx', 'json', 'node'].
+
+    See https://jestjs.io/docs/configuration#modulefileextensions-arraystring
+
+      3 | import { presencaDisponivel } from '@/dominio/presenca';
+      4 |
+    > 5 | import { criarEstadoInicial } from './estado-inicial';
+        | ^
+      6 |
+      7 | const agora = new Date(2026, 11, 1, 10, 7);
+      8 | const estado = criarEstadoInicial(agora);
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:1031:11)
+      at Object.require (src/dados/estado-inicial.test.ts:5:1)
+
+Test Suites: 2 failed, 2 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        0.944 s
+Ran all test suites matching src/armazenamento|src/dados.
