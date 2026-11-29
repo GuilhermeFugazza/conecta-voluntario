@@ -1,0 +1,27 @@
+cab78eb Estrutura inicial do app (Expo + TypeScript) com Jest e Testing Library
+4ccadcd test: formatação de datas, horas, durações e máscaras (vermelho)
+f99ebf9 feat: implementa formatação de datas e máscaras (verde)
+3a410a3 test: regras de vagas, situação e filtro das ações (vermelho)
+523a771 feat: implementa vagas, situação e filtro das ações (verde)
+a31b53e test: inscrição, cancelamento e agenda do voluntário (vermelho)
+5fae722 feat: implementa inscrição, cancelamento e agenda (verde)
+b2e31a8 test: liberação e confirmação de presença por código e QR code (vermelho)
+d4b7956 feat: implementa liberação e confirmação de presença (verde)
+7226990 test: histórico de horas e emissão de certificado (vermelho)
+38a4d88 feat: implementa histórico de horas e certificado (verde)
+3cec32f test: regra de quando lembrar o voluntário (vermelho)
+ad48f01 feat: implementa planejamento do lembrete (verde)
+bd2a216 test: validação e cadastro de nova ação pela ONG (vermelho)
+61d84d3 feat: implementa validação e cadastro de ação (verde)
+d79be77 test: painel de ações e escala da ONG (vermelho)
+a2b5716 feat: implementa painel e escala da ONG (verde)
+ef8101d test: persistência local e dados iniciais da demonstração (vermelho)
+9535dca feat: implementa persistência local e dados iniciais (verde)
+d20aa11 chore: tipos do Jest no tsconfig
+aab5f98 test: telas de entrada, lista de ações e inscrição do voluntário (vermelho)
+9c265e4 feat: telas de entrada, lista de ações e detalhe com inscrição (verde)
+b1a94c3 test: agenda, presença, horas, certificado, perfil e telas da ONG (vermelho)
+94719a7 docs: instruções para continuar o desenvolvimento
+5a1aab7 docs: lista completa do que falta até a entrega
+9d4196c feat: agenda, presença, horas, certificado, perfil e telas da ONG (verde)
+079396f feat: rotas do Expo Router e serviços reais (armazenamento e lembretes)

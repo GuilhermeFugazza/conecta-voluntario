@@ -53,6 +53,17 @@ npx expo start --ios   # abre no simulador com Expo Go
 2. Commits em português, **sem** `Co-Authored-By` e sem rodapé de IA.
 3. Textos do app em português, simples. Nada de travessão longo nem cara de texto gerado.
 
+## Atualização (29/11/2026, tarde)
+
+- [x] Passo 1: as 8 telas estão implementadas (commit `9d4196c`, saída em `docs/tdd/11-telas-restantes-verde.txt`).
+- [x] Passo 2: rotas do Expo Router e serviços reais em `src/servicos/` (commit `079396f`). Bundle de Android e iOS gerado sem erro com `npx expo export` e `npx expo-doctor` passando nas 20 checagens. **Ainda não foi aberto num aparelho.**
+- [x] Passo 3 (parte de texto): `docs/evidencias/` tem a lista dos 128 testes, a tabela de cobertura (93% das linhas) e o `git log`. Faltam os prints do app rodando.
+- [x] Passo 4: README novo.
+- [ ] Passos 3 (prints), 5, 6 e 7 continuam com o grupo.
+- `testTimeout` do Jest subiu para 30 s: sem cache, o primeiro teste de cada suíte de tela passava de 5 s. Se a primeira execução ainda der timeout, é só rodar de novo.
+
+O texto abaixo é o estado antes dessa atualização.
+
 ## Estado atual (parado em 29/11/2026)
 
 Último commit: testes das 8 telas restantes escritos e falhando (vermelho). `npm test` hoje: 106 testes passando + 8 suítes de tela falhando porque os arquivos das telas ainda não existem. **Isso é esperado**: o próximo passo é o "verde" delas.

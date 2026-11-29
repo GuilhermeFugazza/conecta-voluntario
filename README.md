@@ -1,56 +1,167 @@
-# Welcome to your Expo app 👋
+# Conecta Voluntário
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicativo mobile para organizar o trabalho voluntário em ONGs de Itajaí e região. Ele junta as ações das
+ONGs num só lugar e cuida da inscrição, do lembrete, da confirmação de presença e do certificado de horas.
 
-## Get started
+Trabalho da disciplina **Hands On Work VIII** (UNIVALI, 2026.2), Etapa 2: aplicação mobile desenvolvida
+com **TDD** (desenvolvimento orientado a testes).
 
-1. Install dependencies
+Grupo: Guilherme Fugazza Bezerra, Henrique Juchimiuk Pereira, Kauan Morais Burger e Thiago Morais Ludvig.
 
-   ```bash
-   npm install
-   ```
+## O problema
 
-2. Start the app
+Muitas ONGs divulgam ações voluntárias por grupos de mensagem e controlam inscrições e presença em
+planilhas ou papel. Com isso, falta controle de vagas, o voluntário esquece o dia, a ONG não sabe quem
+realmente apareceu e o voluntário fica sem um comprovante das horas que doou (que serve, por exemplo,
+para horas complementares da faculdade).
 
-   ```bash
-   npx expo start
-   ```
+O Conecta Voluntário resolve isso com dois perfis no mesmo app: **voluntário** e **ONG**.
 
-In the output, you'll find options to open the app in a
+## Funcionalidades
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+**Voluntário**
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- Lista de ações com busca por texto e filtro por causa (educação, meio ambiente, animais, assistência
+  social e saúde).
+- Detalhe da ação com inscrição e cancelamento. O app não deixa se inscrever em ação lotada, já começada,
+  repetida ou no mesmo horário de outra ação.
+- Lembrete por notificação no aparelho 24 horas antes da ação (ou 1 hora antes, se a inscrição for em
+  cima da hora).
+- Agenda com as próximas ações.
+- Confirmação de presença digitando o código de 6 letras da ONG ou lendo o QR code com a câmera.
+- Histórico de horas e certificado em PDF com código de validação, pronto para compartilhar.
 
-## Get a fresh project
+**ONG**
 
-When you're ready, run:
+- Painel com as próximas ações e as encerradas, mostrando as vagas preenchidas.
+- Cadastro de nova ação com validação de cada campo.
+- Liberação da presença no dia (gera o código e o QR code).
+- Escala de inscritos, com marcação manual de presença.
 
-```bash
-npm run reset-project
+Os dados de demonstração (ONGs, ações e pessoas fictícias) são criados na primeira vez que o app abre,
+com datas relativas ao dia de hoje. Sempre existe um "Mutirão de limpeza na Praia Brava" começando uns
+20 minutos depois, para dar para testar a presença na hora. Os dados ficam salvos só no aparelho; a tela
+de perfil tem um botão para restaurar a demonstração.
+
+## Tecnologias
+
+- [Expo](https://docs.expo.dev) SDK 58, [React Native](https://reactnative.dev) 0.88 e TypeScript
+- Expo Router (navegação por arquivos, com abas nativas)
+- expo-sqlite (armazenamento local), expo-notifications (lembretes), expo-camera (QR code),
+  expo-print e expo-sharing (certificado em PDF), react-native-qrcode-svg
+- [Jest](https://jestjs.io) 30 e [React Native Testing Library](https://callstack.github.io/react-native-testing-library/) 14
+
+A versão com servidor (Spring Boot e PostgreSQL, como previsto na Etapa 1) fica como trabalho futuro.
+
+## Arquitetura
+
+O código é separado em camadas, e as regras de negócio não dependem da interface:
+
+```
+src/dominio/        regras de negócio puras (vagas, inscrição, presença, horas, certificado, lembretes...)
+src/dados/          dados iniciais da demonstração
+src/armazenamento/  repositório que salva e carrega o estado do app
+src/contexto/       AppProvider/useApp: liga as regras à interface
+src/servicos/       implementações reais: localStorage do expo-sqlite, notificações e relógio
+src/components/     componentes visuais reaproveitados (botão, campo, cartões, avisos)
+src/screens/        telas (cada uma com o seu teste)
+src/app/            rotas do Expo Router, que só ligam as telas à navegação
+src/testes/         fábricas de dados e renderComApp() para os testes de tela
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Nos testes, o contexto recebe serviços falsos (armazenamento em memória, relógio parado e lembretes
+simulados). No app, recebe os serviços reais de `src/servicos/`.
 
-### Other setup steps
+## Como rodar
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Precisa do **Node 22 ou mais novo** (tem `.nvmrc` no projeto).
 
-## Learn more
+```bash
+npm install
+npx expo start
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+Depois é só ler o QR code com o app **Expo Go** no celular (Android ou iPhone). No Mac também dá para
+abrir no simulador com `npx expo start --ios`.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Roteiro rápido para ver a presença funcionando:
 
-## Join the community
+1. Entre como **ONG**, abra o "Mutirão de limpeza na Praia Brava" e toque em **Liberar presença**.
+   Anote o código.
+2. Vá em **Conta > Trocar de perfil** e entre como **voluntário**.
+3. Em **Agenda**, toque em **Confirmar presença** e digite o código.
+4. Veja as horas somadas em **Horas** e abra o certificado.
 
-Join our community of developers creating universal apps.
+## Como testar
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+npm test                 # todos os testes
+npm run test:cobertura   # testes com a tabela de cobertura
+npm run typecheck        # checagem de tipos do TypeScript
+```
+
+Resultado atual: **21 suítes e 128 testes passando**, com **93% de cobertura** de linhas.
+
+| Pasta | Linhas cobertas |
+| --- | --- |
+| dominio | 100% |
+| armazenamento | 100% |
+| dados | 100% |
+| components | 100% |
+| screens | 86% |
+| contexto | 86% |
+
+As pastas `src/app/`, `src/navegacao/` e `src/servicos/` ficam fora da cobertura porque só ligam o app
+aos módulos nativos (navegação, notificações e banco local), que não existem no ambiente do Jest. Elas
+foram verificadas gerando o pacote do app para Android e iOS (`npx expo export`) e rodando
+`npx expo-doctor`.
+
+A saída completa está em [`docs/evidencias/`](docs/evidencias): lista de todos os testes, tabela de
+cobertura e histórico do git.
+
+> Na primeira execução, o Jest ainda não tem cache e cada arquivo precisa ser convertido, o que pode
+> levar mais de um minuto. Da segunda vez em diante a suíte roda em poucos segundos.
+
+Tipos de teste:
+
+- **Unitários**, nas regras de domínio (`src/dominio/*.test.ts`): datas e máscaras, vagas e filtros,
+  inscrição e conflito de horário, presença e QR code, horas e certificado, lembretes, cadastro de ação,
+  painel da ONG.
+- **De integração**, no repositório e nos dados iniciais, que testam a gravação e leitura do estado.
+- **De interface**, nas telas (`src/screens/*.test.tsx`), com a React Native Testing Library: o teste
+  renderiza a tela com o contexto real do app e interage como o usuário (digita, toca nos botões) e
+  confere o que aparece.
+
+## Como o TDD foi feito
+
+Cada funcionalidade seguiu o ciclo vermelho, verde e refatoração:
+
+1. **Vermelho:** escrever o teste do comportamento esperado, rodar e ver falhar. Commit `test: ... (vermelho)`.
+2. **Verde:** escrever o mínimo de código para o teste passar. Commit `feat: ... (verde)`.
+3. **Refatorar** com os testes passando.
+
+A saída do Jest de cada passo foi salva em [`docs/tdd/`](docs/tdd) (`NN-nome-vermelho.txt` e
+`NN-nome-verde.txt`), e o histórico do git mostra os pares de commits na ordem em que foram feitos:
+
+```
+4ccadcd test: formatação de datas, horas, durações e máscaras (vermelho)
+f99ebf9 feat: implementa formatação de datas e máscaras (verde)
+3a410a3 test: regras de vagas, situação e filtro das ações (vermelho)
+523a771 feat: implementa vagas, situação e filtro das ações (verde)
+a31b53e test: inscrição, cancelamento e agenda do voluntário (vermelho)
+5fae722 feat: implementa inscrição, cancelamento e agenda (verde)
+b2e31a8 test: liberação e confirmação de presença por código e QR code (vermelho)
+d4b7956 feat: implementa liberação e confirmação de presença (verde)
+...
+```
+
+Exemplo (presença): no passo vermelho, a suíte `presenca.test.ts` falhava porque o módulo
+`./presenca` ainda não existia ([04-presenca-vermelho.txt](docs/tdd/04-presenca-vermelho.txt)). No
+passo verde, os 18 testes passaram ([04-presenca-verde.txt](docs/tdd/04-presenca-verde.txt)).
+
+Nas telas, os testes também definem o contrato da interface: os textos, os nomes dos botões
+(acessibilidade) e o que cada tela chama na navegação.
+
+## Licença
+
+Veja [LICENSE](LICENSE).

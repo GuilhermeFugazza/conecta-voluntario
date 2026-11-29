@@ -1,0 +1,152 @@
+PASS src/armazenamento/repositorio.test.ts
+  ✓ repositório do estado do app › devolve null quando ainda não há nada salvo
+  ✓ repositório do estado do app › salva e carrega o mesmo estado
+  ✓ repositório do estado do app › ignora dados corrompidos em vez de quebrar o app
+  ✓ repositório do estado do app › ignora dados salvos por uma versão antiga do formato
+  ✓ repositório do estado do app › apaga tudo ao limpar
+PASS src/dados/estado-inicial.test.ts
+  ✓ dados iniciais da demonstração › começa sem perfil escolhido e sem nome do voluntário
+  ✓ dados iniciais da demonstração › não repete ids
+  ✓ dados iniciais da demonstração › só tem inscrições de ações e voluntários que existem
+  ✓ dados iniciais da demonstração › não passa do número de vagas em nenhuma ação
+  ✓ dados iniciais da demonstração › tem ações abertas de todas as causas
+  ✓ dados iniciais da demonstração › tem pelo menos uma ação lotada para mostrar esse caso
+  ✓ dados iniciais da demonstração › tem uma ação de hoje da ONG do app, com o voluntário inscrito e presença disponível
+  ✓ dados iniciais da demonstração › já traz horas de participações passadas para o histórico
+  ✓ dados iniciais da demonstração › marca os horários em minutos redondos
+PASS src/dominio/acoes.test.ts
+  ✓ fimDaAcao › soma a duração ao horário de início
+  ✓ vagasRestantes › desconta só as inscrições da própria ação
+  ✓ vagasRestantes › nunca fica negativo
+  ✓ situacaoDaAcao › está aberta antes de começar
+  ✓ situacaoDaAcao › está acontecendo entre o início e o fim
+  ✓ situacaoDaAcao › está encerrada depois do fim
+  ✓ filtrarAcoesDisponiveis › esconde ações que já começaram e ordena pela data
+  ✓ filtrarAcoesDisponiveis › filtra pela causa escolhida
+  ✓ filtrarAcoesDisponiveis › busca sem diferenciar acentos e maiúsculas
+  ✓ filtrarAcoesDisponiveis › também encontra pelo nome da ONG
+  ✓ nomeDaCausa › traduz o identificador para o texto da tela
+PASS src/dominio/cadastro-acao.test.ts
+  ✓ montarDataHora › junta data e hora digitadas
+  ✓ montarDataHora › recusa datas e horas que não existem
+  ✓ validarNovaAcao › não aponta erro em um formulário bem preenchido
+  ✓ validarNovaAcao › aponta todos os campos obrigatórios do formulário vazio
+  ✓ validarNovaAcao › exige título com pelo menos 5 letras
+  ✓ validarNovaAcao › não aceita ação no passado
+  ✓ validarNovaAcao › aceita de 1 a 500 vagas, só números inteiros
+  ✓ criarAcao › adiciona a ação na ONG que está usando o app
+  ✓ criarAcao › devolve os erros e não altera nada quando o formulário é inválido
+PASS src/dominio/formatacao.test.ts
+  ✓ formatarDuracao › mostra minutos quando é menos de uma hora
+  ✓ formatarDuracao › mostra só as horas quando é hora cheia
+  ✓ formatarDuracao › mostra horas e minutos com dois dígitos
+  ✓ datas e horas › formata a hora com dois dígitos
+  ✓ datas e horas › formata a data curta com o dia da semana
+  ✓ datas e horas › formata a data por extenso
+  ✓ datas e horas › usa "Hoje" e "Amanhã" quando faz sentido
+  ✓ máscaras dos campos do formulário › coloca as barras na data enquanto a pessoa digita
+  ✓ máscaras dos campos do formulário › coloca os dois pontos na hora e ignora letras
+PASS src/dominio/horas.test.ts
+  ✓ historicoDeHoras › soma só as ações com presença confirmada do voluntário
+  ✓ historicoDeHoras › mostra a participação mais recente primeiro
+  ✓ historicoDeHoras › começa zerado para quem ainda não participou
+  ✓ codigoDeValidacao › é sempre o mesmo para a mesma participação
+  ✓ codigoDeValidacao › muda quando a ação ou o voluntário mudam
+  ✓ gerarCertificado › monta o texto do certificado com nome, ação, ONG, data e carga horária
+  ✓ gerarCertificado › não emite certificado sem presença confirmada
+  ✓ gerarCertificado › não emite certificado de ação que não existe
+  ✓ htmlDoCertificado › gera o HTML do PDF escapando caracteres especiais do nome
+PASS src/dominio/inscricoes.test.ts
+  ✓ inscrever › inscreve o voluntário em uma ação aberta com vaga
+  ✓ inscrever › não deixa se inscrever duas vezes
+  ✓ inscrever › recusa quando a ação não existe
+  ✓ inscrever › recusa quando não há mais vagas
+  ✓ inscrever › recusa quando a ação já começou
+  ✓ inscrever › avisa quando o horário bate com outra ação em que já está inscrito
+  ✓ inscrever › permite ações em sequência, sem sobreposição
+  ✓ cancelarInscricao › remove a inscrição antes de a ação começar
+  ✓ cancelarInscricao › não cancela depois que a ação começou
+  ✓ cancelarInscricao › avisa quando não havia inscrição
+  ✓ agendaDoVoluntario › lista só as ações do voluntário que ainda não terminaram, em ordem de data
+  ✓ estaInscrito e mensagens › indica se o voluntário atual está na ação
+  ✓ estaInscrito e mensagens › tem uma mensagem em português para cada erro
+PASS src/dominio/lembretes.test.ts
+  ✓ planejarLembrete › avisa 24 horas antes quando há tempo para isso
+  ✓ planejarLembrete › avisa 1 hora antes quando a inscrição foi feita em cima da hora
+  ✓ planejarLembrete › não agenda nada quando falta menos de 1 hora
+PASS src/dominio/painel-ong.test.ts
+  ✓ acoesDaOng › separa próximas e encerradas, só da ONG que está usando o app
+  ✓ acoesDaOng › conta inscritos, presentes e vagas de cada ação
+  ✓ escalaDaAcao › lista os inscritos em ordem alfabética com a situação da presença
+  ✓ escalaDaAcao › fica vazia quando ninguém se inscreveu
+PASS src/dominio/presenca.test.ts
+  ✓ gerarCodigoPresenca › gera 6 caracteres sem letras que confundem (O, I, 0, 1)
+  ✓ gerarCodigoPresenca › usa a função de sorteio recebida, o que permite testar
+  ✓ presencaDisponivel › abre 30 minutos antes do início
+  ✓ presencaDisponivel › fecha 2 horas depois do fim
+  ✓ liberarPresenca › a ONG gera o código no dia da ação
+  ✓ liberarPresenca › mantém o mesmo código se já tinha sido liberado
+  ✓ liberarPresenca › não libera fora do dia da ação
+  ✓ confirmarPresenca › confirma quando o código está certo
+  ✓ confirmarPresenca › aceita o código com letras minúsculas e espaços
+  ✓ confirmarPresenca › recusa código errado
+  ✓ confirmarPresenca › recusa quem não está inscrito
+  ✓ confirmarPresenca › recusa quando a ONG ainda não liberou o código
+  ✓ confirmarPresenca › recusa fora do horário da ação
+  ✓ confirmarPresenca › não confirma duas vezes
+  ✓ QR code › monta e lê o conteúdo do QR code da ação
+  ✓ QR code › ignora QR codes que não são do app
+  ✓ alternarPresencaManual › a ONG marca e desmarca a presença de um inscrito na escala
+  ✓ alternarPresencaManual › não marca presença antes do dia da ação
+PASS src/screens/agenda.test.tsx
+  ✓ agenda do voluntário › lista só as ações em que o voluntário está inscrito
+  ✓ agenda do voluntário › leva para a confirmação de presença da ação de hoje
+  ✓ agenda do voluntário › mostra um convite quando a agenda está vazia
+PASS src/screens/certificado.test.tsx
+  ✓ certificado › mostra o texto do certificado com o nome do voluntário
+  ✓ certificado › gera o PDF e abre o compartilhamento
+  ✓ certificado › não mostra certificado de ação sem presença
+PASS src/screens/confirmar-presenca.test.tsx
+  ✓ confirmação de presença › confirma com o código certo e mostra as horas ganhas
+  ✓ confirmação de presença › avisa quando o código está errado
+  ✓ confirmação de presença › avisa quando a ONG ainda não liberou a presença
+PASS src/screens/detalhe-acao.test.tsx
+  ✓ detalhe da ação (voluntário) › mostra as informações da ação
+  ✓ detalhe da ação (voluntário) › inscreve o voluntário e agenda o lembrete
+  ✓ detalhe da ação (voluntário) › cancela a inscrição e o lembrete
+  ✓ detalhe da ação (voluntário) › bloqueia a inscrição quando a ação está lotada
+  ✓ detalhe da ação (voluntário) › explica quando o horário bate com outra inscrição
+  ✓ detalhe da ação (voluntário) › oferece a confirmação de presença no dia da ação
+PASS src/screens/escolha-perfil.test.tsx
+  ✓ tela de escolha de perfil › mostra as duas formas de usar o app
+  ✓ tela de escolha de perfil › pede o nome do voluntário antes de entrar
+  ✓ tela de escolha de perfil › entra como voluntário e guarda o nome para o certificado
+  ✓ tela de escolha de perfil › entra como ONG
+PASS src/screens/gerenciar-acao.test.tsx
+  ✓ gerenciar ação (ONG) › libera a presença e mostra o código para os voluntários
+  ✓ gerenciar ação (ONG) › mostra a escala e deixa marcar presença manualmente
+  ✓ gerenciar ação (ONG) › explica quando ainda não dá para liberar a presença
+PASS src/screens/lista-acoes.test.tsx
+  ✓ lista de ações para o voluntário › mostra as ações abertas e esconde as que já aconteceram
+  ✓ lista de ações para o voluntário › filtra pela causa escolhida
+  ✓ lista de ações para o voluntário › busca pelo texto digitado
+  ✓ lista de ações para o voluntário › avisa quando nada foi encontrado
+  ✓ lista de ações para o voluntário › mostra vagas, ações lotadas e onde o voluntário já está inscrito
+  ✓ lista de ações para o voluntário › abre a ação tocada
+PASS src/screens/minhas-horas.test.tsx
+  ✓ minhas horas › mostra o total de horas e as participações
+  ✓ minhas horas › abre o certificado da participação tocada
+  ✓ minhas horas › explica como ganhar horas quando ainda não há nenhuma
+PASS src/screens/nova-acao.test.tsx
+  ✓ cadastro de nova ação (ONG) › mostra os erros quando o formulário está incompleto
+  ✓ cadastro de nova ação (ONG) › publica a ação quando está tudo certo
+PASS src/screens/painel-ong.test.tsx
+  ✓ painel da ONG › mostra só as ações da própria ONG, separando próximas e encerradas
+  ✓ painel da ONG › mostra quantas vagas já foram preenchidas
+  ✓ painel da ONG › abre a ação para gerenciar
+PASS src/screens/perfil.test.tsx
+  ✓ perfil › atualiza o nome usado no certificado
+  ✓ perfil › volta para a escolha de perfil
+
+Suítes: 21 passando de 21
+Testes: 128 passando de 128
