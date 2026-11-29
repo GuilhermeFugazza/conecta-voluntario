@@ -1,0 +1,26 @@
+FAIL src/dominio/formatacao.test.ts
+  ● Test suite failed to run
+
+    Cannot find module './formatacao' from 'src/dominio/formatacao.test.ts'
+
+    However, Jest was able to find:
+    	'./formatacao.test.ts'
+
+    You might want to include a file extension in your import, or update your 'moduleFileExtensions', which is currently ['js', 'mjs', 'cjs', 'jsx', 'ts', 'mts', 'cts', 'tsx', 'json', 'node'].
+
+    See https://jestjs.io/docs/configuration#modulefileextensions-arraystring
+
+    > 1 | import {
+        | ^
+      2 |   aplicarMascaraData,
+      3 |   aplicarMascaraHora,
+      4 |   formatarDataCurta,
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:1031:11)
+      at Object.require (src/dominio/formatacao.test.ts:1:1)
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        0.898 s
+Ran all test suites matching src/dominio/formatacao.test.ts.
