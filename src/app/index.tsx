@@ -1,9 +1,15 @@
-import { Text, View } from 'react-native';
+import { Redirect, router } from 'expo-router';
+
+import { useApp } from '@/contexto/app-contexto';
+import { EscolhaPerfil } from '@/screens/escolha-perfil';
 
 export default function Inicio() {
+  const { estado } = useApp();
+
+  if (estado.perfil === 'voluntario') return <Redirect href="/acoes" />;
+  if (estado.perfil === 'ong') return <Redirect href="/painel" />;
+
   return (
-    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-      <Text>Conecta Voluntário</Text>
-    </View>
+    <EscolhaPerfil onEntrou={(perfil) => router.replace(perfil === 'voluntario' ? '/acoes' : '/painel')} />
   );
 }
