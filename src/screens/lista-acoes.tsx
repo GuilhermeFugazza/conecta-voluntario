@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { FlatList, ScrollView, TextInput, View } from 'react-native';
+import { FlatList, ScrollView, Text, TextInput, View } from 'react-native';
 
 import { CartaoAcao } from '@/components/cartao-acao';
 import { Chip } from '@/components/chip';
 import { EstadoVazio } from '@/components/estado-vazio';
 import { ICONES, Icone } from '@/components/icone';
-import { Raio } from '@/constants/theme';
+import { Raio, Sombra } from '@/constants/theme';
 import { useApp } from '@/contexto/app-contexto';
 import { CAUSAS, filtrarAcoesDisponiveis, vagasRestantes } from '@/dominio/acoes';
 import { estaInscrito } from '@/dominio/inscricoes';
@@ -26,28 +26,28 @@ export function ListaAcoes({ onAbrirAcao }: Props) {
   const acoes = filtrarAcoesDisponiveis(estado.acoes, estado.ongs, { busca, causa }, momento);
 
   const cabecalho = (
-    <View style={{ gap: 12, paddingBottom: 4 }}>
+    <View style={{ gap: 14, paddingBottom: 6 }}>
       <View
         style={{
           flexDirection: 'row',
           alignItems: 'center',
-          gap: 8,
+          gap: 10,
           backgroundColor: cores.superficie,
           borderRadius: Raio.md,
           borderCurve: 'continuous',
-          borderWidth: 1,
-          borderColor: cores.borda,
-          paddingHorizontal: 12,
+          boxShadow: Sombra.cartao,
+          paddingHorizontal: 14,
         }}>
-        <Icone nome={ICONES.busca} cor={cores.textoSecundario} tamanho={16} />
+        <Icone nome={ICONES.busca} cor={cores.textoTerciario} tamanho={17} />
         <TextInput
           value={busca}
           onChangeText={setBusca}
           placeholder="Buscar por ação, local ou ONG"
-          placeholderTextColor={cores.textoSecundario}
+          placeholderTextColor={cores.textoTerciario}
+          selectionColor={cores.primaria}
           clearButtonMode="while-editing"
           returnKeyType="search"
-          style={{ flex: 1, paddingVertical: 11, fontSize: 16, color: cores.texto }}
+          style={{ flex: 1, paddingVertical: 13, fontSize: 16, color: cores.texto }}
         />
       </View>
       <ScrollView
@@ -66,6 +66,11 @@ export function ListaAcoes({ onAbrirAcao }: Props) {
           />
         ))}
       </ScrollView>
+      {acoes.length > 0 ? (
+        <Text style={{ color: cores.textoSecundario, fontSize: 13, fontWeight: '600', paddingHorizontal: 4, marginTop: 4 }}>
+          {acoes.length === 1 ? '1 ação com inscrições abertas' : `${acoes.length} ações com inscrições abertas`}
+        </Text>
+      ) : null}
     </View>
   );
 
@@ -75,7 +80,7 @@ export function ListaAcoes({ onAbrirAcao }: Props) {
       contentInsetAdjustmentBehavior="automatic"
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode="on-drag"
-      contentContainerStyle={{ padding: 16, gap: 12 }}
+      contentContainerStyle={{ padding: 16, gap: 10, paddingBottom: 48 }}
       data={acoes}
       keyExtractor={(acao) => acao.id}
       ListHeaderComponent={cabecalho}

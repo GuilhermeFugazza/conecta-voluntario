@@ -73,7 +73,7 @@ export function ConfirmarPresenca({ acaoId, onConcluido }: Props) {
         contentInsetAdjustmentBehavior="automatic"
         contentContainerStyle={{ padding: 24, gap: 16, alignItems: 'center', paddingTop: 48 }}>
         <Icone nome={ICONES.check} cor={cores.sucesso} tamanho={64} />
-        <Text style={{ color: cores.texto, fontSize: 24, fontWeight: '800' }}>Presença confirmada!</Text>
+        <Text style={{ color: cores.texto, fontSize: 24, fontWeight: '700', letterSpacing: -0.4 }}>Presença confirmada!</Text>
         <Text style={{ color: cores.textoSecundario, fontSize: 16, textAlign: 'center' }}>
           {`${formatarDuracao(acao.duracaoMin)} foram somadas ao seu histórico.`}
         </Text>
@@ -91,7 +91,7 @@ export function ConfirmarPresenca({ acaoId, onConcluido }: Props) {
       keyboardShouldPersistTaps="handled"
       contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 40 }}>
       <View style={{ gap: 6 }}>
-        <Text style={{ color: cores.texto, fontSize: 22, fontWeight: '800' }}>{acao.titulo}</Text>
+        <Text style={{ color: cores.texto, fontSize: 22, fontWeight: '700', letterSpacing: -0.4 }}>{acao.titulo}</Text>
         <Text style={{ color: cores.textoSecundario, fontSize: 15, lineHeight: 21 }}>
           Peça o código de 6 letras para a coordenação da ação ou leia o QR code que ela mostrar.
         </Text>

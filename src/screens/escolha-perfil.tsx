@@ -35,15 +35,15 @@ function OpcaoPerfil(props: {
         borderRadius: Raio.lg,
         borderCurve: 'continuous',
         borderWidth: 2,
-        borderColor: props.selecionada ? cores.primaria : cores.borda,
-        backgroundColor: props.selecionada ? cores.primariaSuave : cores.superficie,
+        borderColor: props.selecionada ? cores.primaria : 'transparent',
+        backgroundColor: cores.superficie,
       }}>
       <View
         style={{
           width: 44,
           height: 44,
           borderRadius: 22,
-          backgroundColor: props.selecionada ? cores.primaria : cores.superficieAlt,
+          backgroundColor: props.selecionada ? cores.primaria : cores.primariaSuave,
           alignItems: 'center',
           justifyContent: 'center',
         }}>
@@ -98,7 +98,7 @@ export function EscolhaPerfil({ onEntrou }: Props) {
           }}>
           <Icone nome={{ ios: 'hands.sparkles.fill', android: 'volunteer_activism' }} cor={cores.sobrePrimaria} tamanho={30} />
         </View>
-        <Text style={{ color: cores.texto, fontSize: 32, fontWeight: '800', letterSpacing: -0.5 }}>
+        <Text style={{ color: cores.texto, fontSize: 32, fontWeight: '700', letterSpacing: -1 }}>
           Conecta Voluntário
         </Text>
         <Text style={{ color: cores.textoSecundario, fontSize: 16, lineHeight: 23 }}>

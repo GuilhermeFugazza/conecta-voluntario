@@ -1,16 +1,51 @@
 import { useState } from 'react';
-import { ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, Text, View } from 'react-native';
 
+import { Avatar } from '@/components/avatar';
 import { Aviso } from '@/components/aviso';
 import { Botao } from '@/components/botao';
 import { CampoTexto } from '@/components/campo-texto';
-import { Cartao } from '@/components/cartao';
+import { Grupo } from '@/components/grupo';
+import { ICONES, Icone, type NomeIcone } from '@/components/icone';
 import { useApp } from '@/contexto/app-contexto';
 import { useCores } from '@/hooks/use-cores';
 
 type Props = {
   onSair: () => void;
 };
+
+function LinhaDeAcao({
+  titulo,
+  icone,
+  perigo,
+  onPress,
+}: {
+  titulo: string;
+  icone: NomeIcone;
+  perigo?: boolean;
+  onPress: () => void;
+}) {
+  const cores = useCores();
+  const cor = perigo ? cores.erro : cores.texto;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={titulo}
+      onPress={onPress}
+      style={({ pressed }) => ({
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 12,
+        paddingVertical: 15,
+        paddingHorizontal: 16,
+        backgroundColor: pressed ? cores.superficieAlt : 'transparent',
+      })}>
+      <Icone nome={icone} cor={cor} tamanho={18} />
+      <Text style={{ flex: 1, color: cor, fontSize: 16 }}>{titulo}</Text>
+      {!perigo ? <Icone nome={ICONES.seta} cor={cores.textoTerciario} tamanho={13} /> : null}
+    </Pressable>
+  );
+}
 
 export function TelaPerfil({ onSair }: Props) {
   const cores = useCores();
@@ -19,6 +54,7 @@ export function TelaPerfil({ onSair }: Props) {
   const [aviso, setAviso] = useState<{ tipo: 'erro' | 'sucesso'; texto: string } | null>(null);
   const ong = estado.ongs.find((o) => o.id === estado.ongId);
   const ehOng = estado.perfil === 'ong';
+  const nomeExibido = ehOng ? (ong?.nome ?? '') : estado.voluntario.nome || 'Voluntário';
 
   function salvarNome() {
     if (!nome.trim()) {
@@ -44,15 +80,19 @@ export function TelaPerfil({ onSair }: Props) {
       style={{ backgroundColor: cores.fundo }}
       contentInsetAdjustmentBehavior="automatic"
       keyboardShouldPersistTaps="handled"
-      contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 40 }}>
-      {ehOng ? (
-        <Cartao style={{ gap: 4 }}>
-          <Text style={{ color: cores.textoSecundario, fontSize: 13 }}>Você está usando o app como</Text>
-          <Text style={{ color: cores.texto, fontSize: 18, fontWeight: '700' }}>{ong?.nome}</Text>
-          <Text style={{ color: cores.textoSecundario, fontSize: 14 }}>{ong?.cidade}</Text>
-        </Cartao>
-      ) : (
-        <Cartao>
+      contentContainerStyle={{ padding: 16, gap: 28, paddingBottom: 48 }}>
+      <View style={{ alignItems: 'center', gap: 10, paddingTop: 8 }}>
+        <Avatar nome={nomeExibido} tamanho={76} />
+        <View style={{ alignItems: 'center', gap: 2 }}>
+          <Text style={{ color: cores.texto, fontSize: 22, fontWeight: '700', letterSpacing: -0.4 }}>{nomeExibido}</Text>
+          <Text style={{ color: cores.textoSecundario, fontSize: 14 }}>
+            {ehOng ? `ONG · ${ong?.cidade ?? ''}` : 'Voluntário'}
+          </Text>
+        </View>
+      </View>
+
+      {!ehOng ? (
+        <View style={{ gap: 12 }}>
           <CampoTexto
             rotulo="Seu nome no certificado"
             placeholder="Seu nome completo"
@@ -67,18 +107,24 @@ export function TelaPerfil({ onSair }: Props) {
             returnKeyType="done"
             onSubmitEditing={salvarNome}
           />
-          <Botao titulo="Salvar nome" onPress={salvarNome} />
-        </Cartao>
-      )}
+          <Botao titulo="Salvar nome" variante="secundaria" onPress={salvarNome} />
+        </View>
+      ) : null}
 
       {aviso ? <Aviso tipo={aviso.tipo} texto={aviso.texto} /> : null}
 
-      <View style={{ gap: 10 }}>
-        <Botao titulo="Trocar de perfil" variante="secundaria" onPress={trocarDePerfil} />
-        <Botao titulo="Restaurar dados de demonstração" variante="perigo" onPress={restaurar} />
-        <Text style={{ color: cores.textoSecundario, fontSize: 13, textAlign: 'center', lineHeight: 18 }}>
-          Os dados ficam salvos só neste aparelho. Restaurar apaga as inscrições e ações criadas e volta
-          para os exemplos.
+      <View style={{ gap: 8 }}>
+        <Grupo recuo={46}>
+          <LinhaDeAcao titulo="Trocar de perfil" icone={{ ios: 'arrow.left.arrow.right', android: 'swap_horiz' }} onPress={trocarDePerfil} />
+          <LinhaDeAcao
+            titulo="Restaurar dados de demonstração"
+            icone={{ ios: 'arrow.counterclockwise', android: 'restart_alt' }}
+            perigo
+            onPress={restaurar}
+          />
+        </Grupo>
+        <Text style={{ color: cores.textoSecundario, fontSize: 13, lineHeight: 18, paddingHorizontal: 16 }}>
+          Os dados ficam só neste aparelho. Restaurar apaga as inscrições e as ações criadas.
         </Text>
       </View>
     </ScrollView>

@@ -63,14 +63,14 @@ export function TelaCertificado({ acaoId }: Props) {
             style={{
               color: cores.primaria,
               fontSize: 12,
-              fontWeight: '800',
+              fontWeight: '700',
               letterSpacing: 2,
               textTransform: 'uppercase',
             }}>
             Conecta Voluntário
           </Text>
         </View>
-        <Text style={{ color: cores.texto, fontSize: 22, fontWeight: '800' }}>
+        <Text style={{ color: cores.texto, fontSize: 22, fontWeight: '700', letterSpacing: -0.4 }}>
           Certificado de trabalho voluntário
         </Text>
         <Text selectable style={{ color: cores.texto, fontSize: 16, lineHeight: 24 }}>
