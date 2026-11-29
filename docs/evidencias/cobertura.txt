@@ -1,27 +1,31 @@
 -------------------------|---------|----------|---------|---------|----------------------
 File                     | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s    
 -------------------------|---------|----------|---------|---------|----------------------
-All files                |   93.47 |    84.28 |   93.99 |   93.65 |                      
+All files                |   93.04 |    80.76 |   92.82 |   93.26 |                      
  armazenamento           |     100 |      100 |     100 |     100 |                      
   repositorio.ts         |     100 |      100 |     100 |     100 |                      
- components              |     100 |    85.41 |     100 |     100 |                      
+ components              |    91.8 |    80.68 |    91.3 |   93.22 |                      
+  avatar.tsx             |    87.5 |       60 |     100 |     100 | 7,19                 
   aviso.tsx              |     100 |      100 |     100 |     100 |                      
-  botao.tsx              |     100 |    81.81 |     100 |     100 | 41-49                
-  campo-texto.tsx        |     100 |      100 |     100 |     100 |                      
-  cartao-acao.tsx        |     100 |    78.57 |     100 |     100 | 23-41                
+  bloco-data.tsx         |     100 |      100 |     100 |     100 |                      
+  botao.tsx              |     100 |    68.18 |     100 |     100 | 58-73                
+  campo-texto.tsx        |      50 |    83.33 |   33.33 |      50 | 25-30                
+  cartao-acao.tsx        |     100 |    71.42 |     100 |     100 | 23-38,62             
   cartao.tsx             |     100 |      100 |     100 |     100 |                      
-  chip.tsx               |     100 |    91.66 |     100 |     100 | 30                   
+  chip.tsx               |     100 |       90 |     100 |     100 | 31                   
   estado-vazio.tsx       |     100 |      100 |     100 |     100 |                      
+  grupo.tsx              |     100 |      100 |     100 |     100 |                      
   icone.tsx              |     100 |        0 |     100 |     100 | 14                   
-  linha-info.tsx         |     100 |      100 |     100 |     100 |                      
+  linha-info.tsx         |     100 |       50 |     100 |     100 | 34                   
   selo.tsx               |     100 |      100 |     100 |     100 |                      
   tag-causa.tsx          |     100 |      100 |     100 |     100 |                      
+  titulo-secao.tsx       |     100 |      100 |     100 |     100 |                      
  contexto                |    85.1 |    66.66 |   80.95 |   85.71 |                      
   app-contexto.tsx       |    85.1 |    66.66 |   80.95 |   85.71 | 133-141              
  dados                   |     100 |      100 |     100 |     100 |                      
   estado-inicial.ts      |     100 |      100 |     100 |     100 |                      
- dominio                 |   98.26 |    93.97 |     100 |     100 |                      
-  acoes.ts               |     100 |    88.88 |     100 |     100 | 20,56                
+ dominio                 |   98.32 |    94.18 |     100 |     100 |                      
+  acoes.ts               |     100 |    91.66 |     100 |     100 | 21,57                
   cadastro-acao.ts       |     100 |      100 |     100 |     100 |                      
   formatacao.ts          |     100 |      100 |     100 |     100 |                      
   horas.ts               |   97.22 |    83.33 |     100 |     100 | 31,69                
@@ -32,22 +36,22 @@ All files                |   93.47 |    84.28 |   93.99 |   93.65 |
   presenca.ts            |   94.28 |    89.58 |     100 |     100 | 60,78,107,112,134    
   texto.ts               |     100 |      100 |     100 |     100 |                      
   tipos.ts               |       0 |        0 |       0 |       0 |                      
- screens                 |    86.6 |    74.83 |   88.09 |   86.44 |                      
-  agenda.tsx             |      90 |      100 |      80 |      90 | 58                   
+ screens                 |   87.14 |    70.04 |   87.09 |   87.02 |                      
+  agenda.tsx             |   88.46 |    54.54 |   76.92 |   88.46 | 222,236-237          
   certificado.tsx        |   93.75 |       75 |     100 |   93.75 | 48                   
   confirmar-presenca.tsx |   51.21 |       40 |      50 |   51.28 | 32,46-66,112,127-130 
-  detalhe-acao.tsx       |   95.45 |    87.17 |    87.5 |      95 | 36                   
+  detalhe-acao.tsx       |   96.15 |    83.01 |   88.88 |   95.83 | 38                   
   escolha-perfil.tsx     |     100 |      100 |     100 |     100 |                      
-  gerenciar-acao.tsx     |   95.83 |    68.75 |     100 |   95.45 | 31                   
-  lista-acoes.tsx        |   93.33 |       50 |    87.5 |   93.33 | 58                   
-  minhas-horas.tsx       |     100 |     62.5 |     100 |     100 | 47-83                
+  gerenciar-acao.tsx     |   95.83 |    65.62 |     100 |   95.45 | 34                   
+  lista-acoes.tsx        |   93.33 |    83.33 |    87.5 |   93.33 | 58                   
+  minhas-horas.tsx       |     100 |     62.5 |     100 |     100 | 63-90                
   nova-acao.tsx          |     100 |      100 |     100 |     100 |                      
-  painel-ong.tsx         |   94.44 |    68.75 |    87.5 |   94.44 | 128                  
-  perfil.tsx             |   78.94 |    66.66 |   83.33 |   77.77 | 25-26,38-39          
+  painel-ong.tsx         |   94.11 |       70 |   85.71 |   94.11 | 122                  
+  perfil.tsx             |   83.33 |    59.09 |    87.5 |    82.6 | 61-62,74-75          
 -------------------------|---------|----------|---------|---------|----------------------
 
 Test Suites: 21 passed, 21 total
-Tests:       128 passed, 128 total
+Tests:       135 passed, 135 total
 Snapshots:   0 total
-Time:        28.072 s
+Time:        11.207 s
 Ran all test suites.

@@ -25,3 +25,7 @@ b1a94c3 test: agenda, presença, horas, certificado, perfil e telas da ONG (verm
 5a1aab7 docs: lista completa do que falta até a entrega
 9d4196c feat: agenda, presença, horas, certificado, perfil e telas da ONG (verde)
 079396f feat: rotas do Expo Router e serviços reais (armazenamento e lembretes)
+2d127f6 docs: README do projeto e evidências dos testes
+387e998 test: tela inicial com a próxima ação, contagem regressiva e horas (vermelho)
+dd55916 feat: tela inicial com a próxima ação, contagem regressiva e horas (verde)
+578e62e refactor: novo visual das telas e Início como primeira aba

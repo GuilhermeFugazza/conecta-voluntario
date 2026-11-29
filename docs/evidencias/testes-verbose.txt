@@ -26,6 +26,11 @@ PASS src/dominio/acoes.test.ts
   ✓ filtrarAcoesDisponiveis › busca sem diferenciar acentos e maiúsculas
   ✓ filtrarAcoesDisponiveis › também encontra pelo nome da ONG
   ✓ nomeDaCausa › traduz o identificador para o texto da tela
+  ✓ contagemRegressiva › mostra os minutos que faltam quando começa em menos de 1 hora
+  ✓ contagemRegressiva › mostra horas e minutos quando começa ainda hoje
+  ✓ contagemRegressiva › avisa quando a ação já está acontecendo
+  ✓ contagemRegressiva › não mostra contagem quando faltam 24 horas ou mais
+  ✓ contagemRegressiva › não mostra contagem depois que a ação termina
 PASS src/dominio/cadastro-acao.test.ts
   ✓ montarDataHora › junta data e hora digitadas
   ✓ montarDataHora › recusa datas e horas que não existem
@@ -101,6 +106,8 @@ PASS src/dominio/presenca.test.ts
 PASS src/screens/agenda.test.tsx
   ✓ agenda do voluntário › lista só as ações em que o voluntário está inscrito
   ✓ agenda do voluntário › leva para a confirmação de presença da ação de hoje
+  ✓ agenda do voluntário › destaca a próxima ação com quanto tempo falta para começar
+  ✓ agenda do voluntário › mostra o total de horas já feitas
   ✓ agenda do voluntário › mostra um convite quando a agenda está vazia
 PASS src/screens/certificado.test.tsx
   ✓ certificado › mostra o texto do certificado com o nome do voluntário
@@ -149,4 +156,4 @@ PASS src/screens/perfil.test.tsx
   ✓ perfil › volta para a escolha de perfil
 
 Suítes: 21 passando de 21
-Testes: 128 passando de 128
+Testes: 135 passando de 135

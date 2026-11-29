@@ -27,7 +27,8 @@ O Conecta Voluntário resolve isso com dois perfis no mesmo app: **voluntário**
   repetida ou no mesmo horário de outra ação.
 - Lembrete por notificação no aparelho 24 horas antes da ação (ou 1 hora antes, se a inscrição for em
   cima da hora).
-- Agenda com as próximas ações.
+- Tela inicial com a próxima ação em destaque (com contagem regressiva), o total de horas e o resto da agenda.
+- Busca de ações numa aba própria.
 - Confirmação de presença digitando o código de 6 letras da ONG ou lendo o QR code com a câmera.
 - Histórico de horas e certificado em PDF com código de validação, pronto para compartilhar.
 
@@ -89,7 +90,7 @@ Roteiro rápido para ver a presença funcionando:
 1. Entre como **ONG**, abra o "Mutirão de limpeza na Praia Brava" e toque em **Liberar presença**.
    Anote o código.
 2. Vá em **Conta > Trocar de perfil** e entre como **voluntário**.
-3. Em **Agenda**, toque em **Confirmar presença** e digite o código.
+3. Na aba **Início**, toque em **Confirmar presença** e digite o código.
 4. Veja as horas somadas em **Horas** e abra o certificado.
 
 ## Como testar
@@ -100,15 +101,15 @@ npm run test:cobertura   # testes com a tabela de cobertura
 npm run typecheck        # checagem de tipos do TypeScript
 ```
 
-Resultado atual: **21 suítes e 128 testes passando**, com **93% de cobertura** de linhas.
+Resultado atual: **21 suítes e 135 testes passando**, com **93% de cobertura** de linhas.
 
 | Pasta | Linhas cobertas |
 | --- | --- |
 | dominio | 100% |
 | armazenamento | 100% |
 | dados | 100% |
-| components | 100% |
-| screens | 86% |
+| components | 93% |
+| screens | 87% |
 | contexto | 86% |
 
 As pastas `src/app/`, `src/navegacao/` e `src/servicos/` ficam fora da cobertura porque só ligam o app
