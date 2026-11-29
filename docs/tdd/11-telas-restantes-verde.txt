@@ -1,0 +1,5 @@
+Test Suites: 8 passed, 8 total
+Tests:       22 passed, 22 total
+Snapshots:   0 total
+Time:        56.3 s
+Ran all test suites matching src/screens/agenda.test.tsx|src/screens/confirmar-presenca.test.tsx|src/screens/minhas-horas.test.tsx|src/screens/certificado.test.tsx|src/screens/perfil.test.tsx|src/screens/painel-ong.test.tsx|src/screens/gerenciar-acao.test.tsx|src/screens/nova-acao.test.tsx.
