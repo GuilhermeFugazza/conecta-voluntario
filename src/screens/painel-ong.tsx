@@ -51,7 +51,7 @@ function CartaoResumo({
         padding: 14,
         opacity: encerrada ? 0.85 : 1,
       })}>
-      <BlocoData iso={acao.inicio} destaque={hoje} />
+      <BlocoData iso={acao.inicio} cor={cores.causa[acao.causa]} solido={hoje} />
       <View style={{ flex: 1, gap: 6 }}>
         <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 8 }}>
           <Text numberOfLines={2} style={{ flex: 1, color: cores.texto, fontSize: 16, fontWeight: '600', letterSpacing: -0.2 }}>

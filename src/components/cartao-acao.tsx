@@ -41,7 +41,7 @@ export function CartaoAcao({ acao, ong, vagas, inscrito, agora, onPress }: Props
         padding: 14,
         boxShadow: Sombra.cartao,
       })}>
-      <BlocoData iso={acao.inicio} />
+      <BlocoData iso={acao.inicio} cor={cores.causa[acao.causa]} />
       <View style={{ flex: 1, gap: 6 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
           <TagCausa causa={acao.causa} />

@@ -1,13 +1,14 @@
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
 import { useState } from 'react';
-import { ScrollView, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Aviso } from '@/components/aviso';
 import { Botao } from '@/components/botao';
-import { Cartao } from '@/components/cartao';
 import { EstadoVazio } from '@/components/estado-vazio';
-import { ICONES, Icone } from '@/components/icone';
+import { ICONES } from '@/components/icone';
+import { Marca } from '@/components/marca';
+import { Raio, Sombra } from '@/constants/theme';
 import { useApp } from '@/contexto/app-contexto';
 import { gerarCertificado, htmlDoCertificado } from '@/dominio/horas';
 import { useCores } from '@/hooks/use-cores';
@@ -15,6 +16,20 @@ import { useCores } from '@/hooks/use-cores';
 type Props = {
   acaoId: string;
 };
+
+function Dado({ rotulo, valor }: { rotulo: string; valor: string }) {
+  const cores = useCores();
+  return (
+    <View style={{ flex: 1, gap: 3 }}>
+      <Text style={{ color: cores.textoSecundario, fontSize: 11, fontWeight: '600', letterSpacing: 0.6, textTransform: 'uppercase' }}>
+        {rotulo}
+      </Text>
+      <Text selectable style={{ color: cores.texto, fontSize: 15, fontWeight: '600' }}>
+        {valor}
+      </Text>
+    </View>
+  );
+}
 
 export function TelaCertificado({ acaoId }: Props) {
   const cores = useCores();
@@ -55,45 +70,54 @@ export function TelaCertificado({ acaoId }: Props) {
     <ScrollView
       style={{ backgroundColor: cores.fundo }}
       contentInsetAdjustmentBehavior="automatic"
-      contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 40 }}>
-      <Cartao style={{ gap: 16, padding: 22, borderTopWidth: 6, borderTopColor: cores.primaria }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-          <Icone nome={ICONES.certificado} cor={cores.primaria} tamanho={22} />
-          <Text
-            style={{
-              color: cores.primaria,
-              fontSize: 12,
-              fontWeight: '700',
-              letterSpacing: 2,
-              textTransform: 'uppercase',
-            }}>
-            Conecta Voluntário
+      contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 48 }}>
+      {/* prévia do documento, com o mesmo conteúdo do PDF */}
+      <View
+        style={{
+          backgroundColor: cores.superficie,
+          borderRadius: Raio.lg,
+          borderCurve: 'continuous',
+          boxShadow: Sombra.cartao,
+          padding: 24,
+          gap: 22,
+        }}>
+        <Marca />
+
+        <View style={{ gap: 4 }}>
+          <Text style={{ color: cores.textoSecundario, fontSize: 12, fontWeight: '600', letterSpacing: 1.2 }}>
+            CERTIFICADO
+          </Text>
+          <Text style={{ color: cores.texto, fontSize: 26, fontWeight: '700', letterSpacing: -0.7, lineHeight: 31 }}>
+            Trabalho voluntário
           </Text>
         </View>
-        <Text style={{ color: cores.texto, fontSize: 22, fontWeight: '700', letterSpacing: -0.4 }}>
-          Certificado de trabalho voluntário
-        </Text>
-        <Text selectable style={{ color: cores.texto, fontSize: 16, lineHeight: 24 }}>
+
+        <Text selectable style={{ color: cores.texto, fontSize: 16, lineHeight: 25 }}>
           {certificado.texto}
         </Text>
-        <View style={{ gap: 2 }}>
-          <Text style={{ color: cores.textoSecundario, fontSize: 12 }}>Código de validação</Text>
+
+        <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: cores.borda }} />
+
+        <View style={{ flexDirection: 'row', gap: 16 }}>
+          <Dado rotulo="Carga horária" valor={certificado.cargaHoraria} />
+          <Dado rotulo="Data" valor={certificado.data} />
+        </View>
+
+        <View style={{ gap: 3 }}>
+          <Text style={{ color: cores.textoSecundario, fontSize: 11, fontWeight: '600', letterSpacing: 0.6 }}>
+            CÓDIGO DE VALIDAÇÃO
+          </Text>
           <Text
             selectable
-            style={{ color: cores.texto, fontSize: 15, fontWeight: '700', fontFamily: 'Menlo', letterSpacing: 1 }}>
+            style={{ color: cores.texto, fontSize: 17, fontWeight: '700', letterSpacing: 1.5, fontVariant: ['tabular-nums'] }}>
             {certificado.codigo}
           </Text>
         </View>
-      </Cartao>
+      </View>
 
       {erro ? <Aviso tipo="erro" texto={erro} /> : null}
 
-      <Botao
-        titulo="Compartilhar PDF"
-        icone={ICONES.compartilhar}
-        carregando={gerando}
-        onPress={compartilhar}
-      />
+      <Botao titulo="Compartilhar PDF" icone={ICONES.compartilhar} carregando={gerando} onPress={compartilhar} />
     </ScrollView>
   );
 }

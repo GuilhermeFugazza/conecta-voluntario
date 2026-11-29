@@ -100,7 +100,7 @@ export function DetalheAcao({ acaoId, onConfirmarPresenca }: Props) {
           gap: 16,
         }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
-          <BlocoData iso={acao.inicio} tamanho="lg" destaque={situacao !== 'encerrada'} />
+          <BlocoData iso={acao.inicio} tamanho="lg" cor={cores.causa[acao.causa]} solido={situacao !== 'encerrada'} />
           <View style={{ flex: 1, gap: 3 }}>
             <Text style={{ color: cores.texto, fontSize: 18, fontWeight: '700', letterSpacing: -0.3 }}>
               {`${formatarHora(acao.inicio)} às ${formatarHora(fim)}`}
@@ -135,15 +135,7 @@ export function DetalheAcao({ acaoId, onConfirmarPresenca }: Props) {
         </View>
       </View>
 
-      {/* descrição */}
-      <View style={{ gap: 8, paddingHorizontal: 4 }}>
-        <Text style={{ color: cores.texto, fontSize: 20, fontWeight: '700', letterSpacing: -0.3 }}>Sobre a ação</Text>
-        <Text selectable style={{ color: cores.texto, fontSize: 16, lineHeight: 24, opacity: 0.85 }}>
-          {acao.descricao}
-        </Text>
-      </View>
-
-      {/* situação e ação principal */}
+      {/* situação e ação principal, logo abaixo do ingresso para não precisar rolar */}
       <View style={{ gap: 12 }}>
         {inscricao?.presencaConfirmadaEm ? (
           <Aviso tipo="sucesso" texto="Presença confirmada. As horas já estão no seu histórico." />
@@ -167,10 +159,6 @@ export function DetalheAcao({ acaoId, onConfirmarPresenca }: Props) {
           <Botao titulo="Confirmar presença" icone={ICONES.qrcode} onPress={() => onConfirmarPresenca(acao.id)} />
         ) : null}
 
-        {situacao === 'aberta' && inscricao ? (
-          <Botao titulo="Cancelar inscrição" variante="textoPerigo" onPress={aoCancelar} style={{ minHeight: 44 }} />
-        ) : null}
-
         {situacao === 'aberta' && !inscricao ? (
           vagas > 0 ? (
             <Botao titulo="Quero participar" onPress={aoInscrever} />
@@ -183,6 +171,19 @@ export function DetalheAcao({ acaoId, onConfirmarPresenca }: Props) {
           <Aviso tipo="info" texto="As inscrições para esta ação estão encerradas." />
         ) : null}
       </View>
+
+      {/* descrição */}
+      <View style={{ gap: 8, paddingHorizontal: 4 }}>
+        <Text style={{ color: cores.texto, fontSize: 20, fontWeight: '700', letterSpacing: -0.3 }}>Sobre a ação</Text>
+        <Text selectable style={{ color: cores.texto, fontSize: 16, lineHeight: 24, opacity: 0.85 }}>
+          {acao.descricao}
+        </Text>
+      </View>
+
+      {/* cancelar fica no fim: é a ação menos comum e não deve competir com a principal */}
+      {situacao === 'aberta' && inscricao ? (
+        <Botao titulo="Cancelar inscrição" variante="textoPerigo" onPress={aoCancelar} style={{ minHeight: 44 }} />
+      ) : null}
     </ScrollView>
   );
 }

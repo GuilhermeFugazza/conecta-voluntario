@@ -61,6 +61,19 @@ export const CoresCausa: Record<'light' | 'dark', Record<Causa, string>> = {
   },
 };
 
+/** Cores fixas do símbolo (iguais no claro e no escuro, como num logotipo). */
+export const CoresDaMarca = {
+  verde: '#0F5C4D',
+  ambar: '#F2B35E',
+  branco: '#FFFFFF',
+} as const;
+
+/** "#RRGGBB" + opacidade → "rgba(...)", para fundos tingidos com a cor da causa. */
+export function comAlfa(hex: string, alfa: number): string {
+  const n = parseInt(hex.replace('#', ''), 16);
+  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alfa})`;
+}
+
 export const Espaco = {
   xs: 4,
   sm: 8,

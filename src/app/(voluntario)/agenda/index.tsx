@@ -8,6 +8,7 @@ export default function RotaInicio() {
       onAbrirAcao={(id) => router.push(`/agenda/${id}`)}
       onConfirmarPresenca={(id) => router.push(`/agenda/presenca/${id}`)}
       onExplorar={() => router.navigate('/acoes')}
+      onVerHoras={() => router.navigate('/horas')}
     />
   );
 }

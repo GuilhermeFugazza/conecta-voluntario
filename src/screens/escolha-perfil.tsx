@@ -5,6 +5,7 @@ import { Aviso } from '@/components/aviso';
 import { Botao } from '@/components/botao';
 import { CampoTexto } from '@/components/campo-texto';
 import { ICONES, Icone, type NomeIcone } from '@/components/icone';
+import { Marca } from '@/components/marca';
 import { Raio } from '@/constants/theme';
 import { useApp } from '@/contexto/app-contexto';
 import type { Perfil } from '@/dominio/tipos';
@@ -84,27 +85,18 @@ export function EscolhaPerfil({ onEntrou }: Props) {
       style={{ backgroundColor: cores.fundo }}
       contentInsetAdjustmentBehavior="automatic"
       keyboardShouldPersistTaps="handled"
-      contentContainerStyle={{ padding: 24, paddingTop: 72, gap: 28 }}>
-      <View style={{ gap: 10 }}>
-        <View
-          style={{
-            width: 56,
-            height: 56,
-            borderRadius: 18,
-            borderCurve: 'continuous',
-            backgroundColor: cores.primaria,
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}>
-          <Icone nome={{ ios: 'hands.sparkles.fill', android: 'volunteer_activism' }} cor={cores.sobrePrimaria} tamanho={30} />
+      contentContainerStyle={{ padding: 24, paddingTop: 40, gap: 32 }}>
+      <View style={{ gap: 14 }}>
+        <Marca tamanho="lg" soSimbolo />
+        <View style={{ gap: 8 }}>
+          <Text style={{ color: cores.texto, fontSize: 34, fontWeight: '700', letterSpacing: -1.2, lineHeight: 40 }}>
+            Conecta Voluntário
+          </Text>
+          <Text style={{ color: cores.textoSecundario, fontSize: 17, lineHeight: 24 }}>
+            Você encontra uma ação de uma ONG de Itajaí, vai, confirma a presença no local e as horas viram
+            certificado.
+          </Text>
         </View>
-        <Text style={{ color: cores.texto, fontSize: 32, fontWeight: '700', letterSpacing: -1 }}>
-          Conecta Voluntário
-        </Text>
-        <Text style={{ color: cores.textoSecundario, fontSize: 16, lineHeight: 23 }}>
-          As ações voluntárias das ONGs de Itajaí e região em um lugar só, com lembrete, presença e
-          certificado de horas.
-        </Text>
       </View>
 
       <View style={{ gap: 12 }}>
@@ -148,8 +140,7 @@ export function EscolhaPerfil({ onEntrou }: Props) {
       {escolha === 'ong' ? (
         <View style={{ gap: 14 }}>
           <Text style={{ color: cores.textoSecundario, fontSize: 14, lineHeight: 20 }}>
-            Nesta versão de demonstração o acesso de ONG entra direto como {ong.nome}, que já tem ações
-            cadastradas.
+            {`Na demonstração, você entra como ${ong.nome}, que já tem ações cadastradas.`}
           </Text>
           <Botao titulo={`Entrar como ${ong.nome}`} onPress={entrarComoOng} />
         </View>

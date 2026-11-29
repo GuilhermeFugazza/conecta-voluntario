@@ -6,10 +6,11 @@ import { Botao } from '@/components/botao';
 import { CabecalhoTela } from '@/components/cabecalho-tela';
 import { EstadoVazio } from '@/components/estado-vazio';
 import { Grupo } from '@/components/grupo';
-import { ICONES, Icone, type NomeIcone } from '@/components/icone';
+import { ICONES, Icone } from '@/components/icone';
 import { Marca } from '@/components/marca';
+import { SimboloMarca } from '@/components/simbolo-marca';
 import { TituloSecao } from '@/components/titulo-secao';
-import { Raio, Sombra } from '@/constants/theme';
+import { CoresDaMarca, Raio, Sombra } from '@/constants/theme';
 import { useApp } from '@/contexto/app-contexto';
 import { contagemRegressiva, nomeDaCausa } from '@/dominio/acoes';
 import { formatarDiaRelativo, formatarDuracao, formatarHoje, formatarHora, saudacao } from '@/dominio/formatacao';
@@ -22,6 +23,7 @@ type Props = {
   onAbrirAcao: (acaoId: string) => void;
   onConfirmarPresenca: (acaoId: string) => void;
   onExplorar: () => void;
+  onVerHoras?: () => void;
 };
 
 function quandoE(item: ItemAgenda, agora: Date) {
@@ -32,51 +34,35 @@ function podeConfirmar(item: ItemAgenda, agora: Date) {
   return !item.inscricao.presencaConfirmadaEm && presencaDisponivel(item.acao, agora);
 }
 
-function Indicador({
-  valor,
-  rotulo,
-  icone,
-  cor,
-  fundo,
-}: {
-  valor: string;
-  rotulo: string;
-  icone: NomeIcone;
-  cor: string;
-  fundo: string;
-}) {
+/** Linha com o tempo já doado; leva para a aba de horas e certificados. */
+function LinhaDeHoras({ totalMin, onPress }: { totalMin: number; onPress: () => void }) {
   const cores = useCores();
   return (
-    <View
-      style={{
-        flex: 1,
-        backgroundColor: cores.superficie,
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${formatarDuracao(totalMin)} horas voluntárias, ver certificados`}
+      onPress={onPress}
+      style={({ pressed }) => ({
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 12,
+        backgroundColor: pressed ? cores.superficieAlt : cores.superficie,
         borderRadius: Raio.lg,
         borderCurve: 'continuous',
         boxShadow: Sombra.cartao,
-        padding: 16,
-        gap: 12,
-      }}>
-      <View
-        style={{
-          width: 34,
-          height: 34,
-          borderRadius: 11,
-          borderCurve: 'continuous',
-          backgroundColor: fundo,
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}>
-        <Icone nome={icone} cor={cor} tamanho={17} />
-      </View>
-      <View style={{ gap: 1 }}>
-        <Text
-          style={{ color: cores.texto, fontSize: 26, fontWeight: '700', letterSpacing: -0.8, fontVariant: ['tabular-nums'] }}>
-          {valor}
+        paddingVertical: 14,
+        paddingHorizontal: 16,
+      })}>
+      <Icone nome={ICONES.certificado} cor={cores.destaque} tamanho={20} />
+      <View style={{ flex: 1, flexDirection: 'row', alignItems: 'baseline', gap: 6 }}>
+        <Text style={{ color: cores.texto, fontSize: 20, fontWeight: '700', letterSpacing: -0.5, fontVariant: ['tabular-nums'] }}>
+          {formatarDuracao(totalMin)}
         </Text>
-        <Text style={{ color: cores.textoSecundario, fontSize: 13 }}>{rotulo}</Text>
+        <Text style={{ color: cores.textoSecundario, fontSize: 15 }}>horas voluntárias</Text>
       </View>
-    </View>
+      <Text style={{ color: cores.primaria, fontSize: 14, fontWeight: '600' }}>Certificados</Text>
+      <Icone nome={ICONES.seta} cor={cores.primaria} tamanho={12} />
+    </Pressable>
   );
 }
 
@@ -106,33 +92,10 @@ function ProximaAcao({
         borderCurve: 'continuous',
         overflow: 'hidden',
       }}>
-      {/* círculos decorativos discretos, para o cartão não ficar chapado */}
-      <View
-        pointerEvents="none"
-        style={{
-          position: 'absolute',
-          width: 220,
-          height: 220,
-          borderRadius: 110,
-          right: -70,
-          top: -90,
-          backgroundColor: claro,
-          opacity: 0.07,
-        }}
-      />
-      <View
-        pointerEvents="none"
-        style={{
-          position: 'absolute',
-          width: 120,
-          height: 120,
-          borderRadius: 60,
-          right: 40,
-          top: 70,
-          backgroundColor: claro,
-          opacity: 0.05,
-        }}
-      />
+      {/* o símbolo do app, grande e quase transparente, no canto do cartão */}
+      <View pointerEvents="none" style={{ position: 'absolute', right: -46, bottom: -58 }}>
+        <SimboloMarca tamanho={210} corDosAneis={claro} corDoEncontro={claro} opacidade={0.08} />
+      </View>
 
       <Pressable
         accessibilityRole="button"
@@ -146,16 +109,12 @@ function ProximaAcao({
           {contagem ? (
             <View
               style={{
-                flexDirection: 'row',
-                alignItems: 'center',
-                gap: 6,
                 paddingHorizontal: 10,
                 paddingVertical: 5,
                 borderRadius: Raio.pill,
-                backgroundColor: cores.destaqueSuave,
+                backgroundColor: CoresDaMarca.ambar,
               }}>
-              <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: cores.destaque }} />
-              <Text style={{ color: cores.destaque, fontSize: 13, fontWeight: '700' }}>{contagem}</Text>
+              <Text style={{ color: CoresDaMarca.verde, fontSize: 13, fontWeight: '700' }}>{contagem}</Text>
             </View>
           ) : null}
         </View>
@@ -221,7 +180,7 @@ function LinhaAgenda({
           padding: 14,
           backgroundColor: pressed ? cores.superficieAlt : 'transparent',
         })}>
-        <BlocoData iso={item.acao.inicio} />
+        <BlocoData iso={item.acao.inicio} cor={cores.causa[item.acao.causa]} />
         <View style={{ flex: 1, gap: 3 }}>
           <Text numberOfLines={2} style={{ color: cores.texto, fontSize: 16, fontWeight: '600', letterSpacing: -0.2 }}>
             {item.acao.titulo}
@@ -241,7 +200,7 @@ function LinhaAgenda({
   );
 }
 
-export function Agenda({ onAbrirAcao, onConfirmarPresenca, onExplorar }: Props) {
+export function Agenda({ onAbrirAcao, onConfirmarPresenca, onExplorar, onVerHoras = () => {} }: Props) {
   const cores = useCores();
   const { estado, agora } = useApp();
   const momento = agora();
@@ -275,22 +234,7 @@ export function Agenda({ onAbrirAcao, onConfirmarPresenca, onExplorar }: Props) 
         </View>
       ) : null}
 
-      <View style={{ flexDirection: 'row', gap: 12 }}>
-        <Indicador
-          valor={formatarDuracao(horas.totalMin)}
-          rotulo="horas voluntárias"
-          icone={ICONES.certificado}
-          cor={cores.destaque}
-          fundo={cores.destaqueSuave}
-        />
-        <Indicador
-          valor={String(itens.length)}
-          rotulo={itens.length === 1 ? 'ação agendada' : 'ações agendadas'}
-          icone={ICONES.calendario}
-          cor={cores.primaria}
-          fundo={cores.primariaSuave}
-        />
-      </View>
+      <LinhaDeHoras totalMin={horas.totalMin} onPress={onVerHoras} />
 
       {proxima ? (
         demais.length > 0 ? (

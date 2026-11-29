@@ -95,6 +95,14 @@ function escaparHtml(texto: string) {
     .replace(/"/g, '&quot;');
 }
 
+// mesmo desenho de src/components/simbolo-marca.tsx: dois anéis com o encontro em âmbar
+const SIMBOLO_SVG =
+  '<svg width="27" height="27" viewBox="4 4 56 56" xmlns="http://www.w3.org/2000/svg">' +
+  '<path d="M32 20.51A14 14 0 0 1 32 43.49A14 14 0 0 1 32 20.51Z" fill="#F2B35E"/>' +
+  '<circle cx="24" cy="32" r="14" stroke="#fff" stroke-width="6" fill="none"/>' +
+  '<circle cx="40" cy="32" r="14" stroke="#fff" stroke-width="6" fill="none"/>' +
+  '</svg>';
+
 export function htmlDoCertificado(certificado: Certificado): string {
   return `<!doctype html>
 <html lang="pt-BR">
@@ -103,8 +111,9 @@ export function htmlDoCertificado(certificado: Certificado): string {
 <style>
   @page { size: A4 landscape; margin: 0; }
   body { margin: 0; font-family: -apple-system, Helvetica, Arial, sans-serif; color: #17211E; }
-  .folha { box-sizing: border-box; width: 297mm; height: 210mm; padding: 22mm 26mm; border: 10mm solid #0F5C4D; display: flex; flex-direction: column; }
-  .marca { font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: #0F5C4D; font-weight: 700; }
+  .folha { box-sizing: border-box; width: 297mm; height: 210mm; padding: 22mm 26mm; border: 4mm solid #0F5C4D; display: flex; flex-direction: column; }
+  .marca { display: flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: #0F5C4D; font-weight: 700; }
+  .simbolo { width: 34px; height: 34px; border-radius: 9px; background: #0F5C4D; display: flex; align-items: center; justify-content: center; }
   h1 { font-size: 44px; margin: 18mm 0 8mm; font-weight: 800; }
   .texto { font-size: 21px; line-height: 1.6; max-width: 210mm; }
   .rodape { margin-top: auto; display: flex; justify-content: space-between; font-size: 13px; color: #5C6863; }
@@ -113,7 +122,7 @@ export function htmlDoCertificado(certificado: Certificado): string {
 </head>
 <body>
   <div class="folha">
-    <div class="marca">Conecta Voluntário</div>
+    <div class="marca"><span class="simbolo">${SIMBOLO_SVG}</span>Conecta Voluntário</div>
     <h1>Certificado de trabalho voluntário</h1>
     <p class="texto">${escaparHtml(certificado.texto)}</p>
     <div class="rodape">

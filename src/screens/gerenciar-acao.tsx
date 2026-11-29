@@ -64,7 +64,7 @@ export function GerenciarAcao({ acaoId }: Props) {
       </View>
 
       <Cartao style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
-        <BlocoData iso={acao.inicio} destaque={disponivel} />
+        <BlocoData iso={acao.inicio} cor={cores.causa[acao.causa]} solido={disponivel} />
         <View style={{ flex: 1, gap: 2 }}>
           <Text style={{ color: cores.texto, fontSize: 16, fontWeight: '600' }}>
             {`${formatarHora(acao.inicio)} às ${formatarHora(fim)}`}

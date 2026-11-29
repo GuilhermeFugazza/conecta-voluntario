@@ -1,5 +1,6 @@
 import { Text, View } from 'react-native';
 
+import { comAlfa } from '@/constants/theme';
 import { useCores } from '@/hooks/use-cores';
 
 const MESES = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
@@ -7,16 +8,22 @@ const MESES = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'O
 type Props = {
   iso: string;
   tamanho?: 'md' | 'lg';
-  /** destaca o bloco com a cor da marca (ex.: ação de hoje) */
-  destaque?: boolean;
+  /** cor da causa: o bloco fica levemente tingido com ela */
+  cor?: string;
+  /** bloco preenchido com a cor (usado no detalhe da ação) */
+  solido?: boolean;
 };
 
 /** Dia e mês empilhados, como num ingresso. */
-export function BlocoData({ iso, tamanho = 'md', destaque }: Props) {
+export function BlocoData({ iso, tamanho = 'md', cor, solido }: Props) {
   const cores = useCores();
   const data = new Date(iso);
   const grande = tamanho === 'lg';
-  const corTexto = destaque ? cores.sobrePrimaria : cores.texto;
+
+  const fundo = solido ? (cor ?? cores.primaria) : cor ? comAlfa(cor, 0.13) : cores.superficieAlt;
+  // a superfície contrasta com a cor sólida nos dois temas (branca no claro, quase preta no escuro)
+  const corDoMes = solido ? cores.superficie : (cor ?? cores.textoSecundario);
+  const corDoDia = solido ? cores.superficie : cores.texto;
 
   return (
     <View
@@ -26,23 +33,23 @@ export function BlocoData({ iso, tamanho = 'md', destaque }: Props) {
         height: grande ? 68 : 56,
         borderRadius: grande ? 16 : 14,
         borderCurve: 'continuous',
-        backgroundColor: destaque ? cores.primaria : cores.superficieAlt,
+        backgroundColor: fundo,
         alignItems: 'center',
         justifyContent: 'center',
       }}>
       <Text
         style={{
-          color: destaque ? cores.sobrePrimaria : cores.textoSecundario,
+          color: corDoMes,
           fontSize: grande ? 12 : 11,
           fontWeight: '700',
           letterSpacing: 0.8,
-          opacity: destaque ? 0.85 : 1,
+          opacity: solido ? 0.85 : 1,
         }}>
         {MESES[data.getMonth()]}
       </Text>
       <Text
         style={{
-          color: corTexto,
+          color: corDoDia,
           fontSize: grande ? 28 : 22,
           fontWeight: '700',
           letterSpacing: -0.6,

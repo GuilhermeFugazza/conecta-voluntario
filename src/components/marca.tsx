@@ -1,10 +1,9 @@
 import { Text, View } from 'react-native';
 
+import { CoresDaMarca } from '@/constants/theme';
 import { useCores } from '@/hooks/use-cores';
 
-import { Icone, type NomeIcone } from './icone';
-
-export const ICONE_DA_MARCA: NomeIcone = { ios: 'hands.sparkles.fill', android: 'volunteer_activism' };
+import { SimboloMarca } from './simbolo-marca';
 
 type Props = {
   tamanho?: 'sm' | 'lg';
@@ -12,10 +11,10 @@ type Props = {
   soSimbolo?: boolean;
 };
 
-/** Símbolo do app (mãos) num quadrado verde, com o nome ao lado. */
+/** Símbolo do app num quadrado verde, com o nome ao lado. */
 export function Marca({ tamanho = 'sm', soSimbolo }: Props) {
   const cores = useCores();
-  const lado = tamanho === 'lg' ? 56 : 30;
+  const lado = tamanho === 'lg' ? 64 : 30;
 
   return (
     <View
@@ -26,13 +25,13 @@ export function Marca({ tamanho = 'sm', soSimbolo }: Props) {
         style={{
           width: lado,
           height: lado,
-          borderRadius: lado * 0.3,
+          borderRadius: lado * 0.28,
           borderCurve: 'continuous',
-          backgroundColor: cores.primaria,
+          backgroundColor: CoresDaMarca.verde,
           alignItems: 'center',
           justifyContent: 'center',
         }}>
-        <Icone nome={ICONE_DA_MARCA} cor={cores.sobrePrimaria} tamanho={lado * 0.55} />
+        <SimboloMarca tamanho={lado * 0.78} />
       </View>
       {!soSimbolo ? (
         <Text style={{ color: cores.texto, fontSize: 15, fontWeight: '700', letterSpacing: -0.2 }}>
