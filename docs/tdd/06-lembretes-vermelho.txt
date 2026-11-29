@@ -1,0 +1,28 @@
+FAIL src/dominio/lembretes.test.ts
+  ● Test suite failed to run
+
+    Cannot find module './lembretes' from 'src/dominio/lembretes.test.ts'
+
+    However, Jest was able to find:
+    	'./lembretes.test.ts'
+
+    You might want to include a file extension in your import, or update your 'moduleFileExtensions', which is currently ['js', 'mjs', 'cjs', 'jsx', 'ts', 'mts', 'cts', 'tsx', 'json', 'node'].
+
+    See https://jestjs.io/docs/configuration#modulefileextensions-arraystring
+
+      1 | import { umaAcao } from '@/testes/fabricas';
+      2 |
+    > 3 | import { planejarLembrete } from './lembretes';
+        | ^
+      4 |
+      5 | // ação de exemplo: sábado 05/12 às 9h, na Praia Brava
+      6 | const acao = umaAcao();
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:1031:11)
+      at Object.require (src/dominio/lembretes.test.ts:3:1)
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        0.551 s
+Ran all test suites matching src/dominio/lembretes.test.ts.
