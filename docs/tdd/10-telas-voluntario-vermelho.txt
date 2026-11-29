@@ -1,0 +1,89 @@
+FAIL src/screens/escolha-perfil.test.tsx
+  ● Test suite failed to run
+
+    Configuration error:
+
+    Could not locate module @/contexto/app-contexto mapped as:
+    /Users/index/Documents/Guilherme/Faculdade/HOW-8/conecta-voluntario/src/$1.
+
+    Please check your configuration for these entries:
+    {
+      "moduleNameMapper": {
+        "/^@\/(.*)$/": "/Users/index/Documents/Guilherme/Faculdade/HOW-8/conecta-voluntario/src/$1"
+      },
+      "resolver": /Users/index/Documents/Guilherme/Faculdade/HOW-8/conecta-voluntario/node_modules/@react-native/jest-preset/jest/resolver.js
+    }
+
+      3 |
+      4 | import { criarRepositorio, type ArmazenamentoChaveValor } from '@/armazenamento/repositorio';
+    > 5 | import { AppProvider, type Servicos } from '@/contexto/app-contexto';
+        | ^
+      6 | import { criarEstadoInicial } from '@/dados/estado-inicial';
+      7 | import type { EstadoApp } from '@/dominio/tipos';
+      8 |
+
+      at createNoMappedModuleFoundError (node_modules/jest-resolve/build/index.js:1322:17)
+      at Object.require (src/testes/render-com-app.tsx:5:1)
+      at Object.require (src/screens/escolha-perfil.test.tsx:4:1)
+
+FAIL src/screens/lista-acoes.test.tsx
+  ● Test suite failed to run
+
+    Configuration error:
+
+    Could not locate module @/contexto/app-contexto mapped as:
+    /Users/index/Documents/Guilherme/Faculdade/HOW-8/conecta-voluntario/src/$1.
+
+    Please check your configuration for these entries:
+    {
+      "moduleNameMapper": {
+        "/^@\/(.*)$/": "/Users/index/Documents/Guilherme/Faculdade/HOW-8/conecta-voluntario/src/$1"
+      },
+      "resolver": /Users/index/Documents/Guilherme/Faculdade/HOW-8/conecta-voluntario/node_modules/@react-native/jest-preset/jest/resolver.js
+    }
+
+      3 |
+      4 | import { criarRepositorio, type ArmazenamentoChaveValor } from '@/armazenamento/repositorio';
+    > 5 | import { AppProvider, type Servicos } from '@/contexto/app-contexto';
+        | ^
+      6 | import { criarEstadoInicial } from '@/dados/estado-inicial';
+      7 | import type { EstadoApp } from '@/dominio/tipos';
+      8 |
+
+      at createNoMappedModuleFoundError (node_modules/jest-resolve/build/index.js:1322:17)
+      at Object.require (src/testes/render-com-app.tsx:5:1)
+      at Object.require (src/screens/lista-acoes.test.tsx:3:1)
+
+FAIL src/screens/detalhe-acao.test.tsx
+  ● Test suite failed to run
+
+    Configuration error:
+
+    Could not locate module @/contexto/app-contexto mapped as:
+    /Users/index/Documents/Guilherme/Faculdade/HOW-8/conecta-voluntario/src/$1.
+
+    Please check your configuration for these entries:
+    {
+      "moduleNameMapper": {
+        "/^@\/(.*)$/": "/Users/index/Documents/Guilherme/Faculdade/HOW-8/conecta-voluntario/src/$1"
+      },
+      "resolver": /Users/index/Documents/Guilherme/Faculdade/HOW-8/conecta-voluntario/node_modules/@react-native/jest-preset/jest/resolver.js
+    }
+
+      3 |
+      4 | import { criarRepositorio, type ArmazenamentoChaveValor } from '@/armazenamento/repositorio';
+    > 5 | import { AppProvider, type Servicos } from '@/contexto/app-contexto';
+        | ^
+      6 | import { criarEstadoInicial } from '@/dados/estado-inicial';
+      7 | import type { EstadoApp } from '@/dominio/tipos';
+      8 |
+
+      at createNoMappedModuleFoundError (node_modules/jest-resolve/build/index.js:1322:17)
+      at Object.require (src/testes/render-com-app.tsx:5:1)
+      at Object.require (src/screens/detalhe-acao.test.tsx:4:1)
+
+Test Suites: 3 failed, 3 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        1.809 s
+Ran all test suites matching src/screens.
