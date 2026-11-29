@@ -1,0 +1,28 @@
+FAIL src/dominio/cadastro-acao.test.ts
+  ● Test suite failed to run
+
+    Cannot find module './cadastro-acao' from 'src/dominio/cadastro-acao.test.ts'
+
+    However, Jest was able to find:
+    	'./cadastro-acao.test.ts'
+
+    You might want to include a file extension in your import, or update your 'moduleFileExtensions', which is currently ['js', 'mjs', 'cjs', 'jsx', 'ts', 'mts', 'cts', 'tsx', 'json', 'node'].
+
+    See https://jestjs.io/docs/configuration#modulefileextensions-arraystring
+
+      1 | import { umEstado } from '@/testes/fabricas';
+      2 |
+    > 3 | import { criarAcao, formularioVazio, montarDataHora, validarNovaAcao, type FormNovaAcao } from './cadastro-acao';
+        | ^
+      4 |
+      5 | const agora = new Date(2026, 11, 1, 12, 0);
+      6 |
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:1031:11)
+      at Object.require (src/dominio/cadastro-acao.test.ts:3:1)
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        0.538 s
+Ran all test suites matching src/dominio/cadastro-acao.test.ts.
