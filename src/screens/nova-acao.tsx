@@ -3,6 +3,7 @@ import { ScrollView, Text, View } from 'react-native';
 
 import { Aviso } from '@/components/aviso';
 import { Botao } from '@/components/botao';
+import { CabecalhoTela } from '@/components/cabecalho-tela';
 import { CampoTexto } from '@/components/campo-texto';
 import { Chip } from '@/components/chip';
 import { useApp } from '@/contexto/app-contexto';
@@ -62,9 +63,7 @@ export function NovaAcao({ onCriada }: Props) {
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode="interactive"
       contentContainerStyle={{ padding: 16, gap: 18, paddingBottom: 48 }}>
-      <Text style={{ color: cores.textoSecundario, fontSize: 15, lineHeight: 21 }}>
-        A ação aparece na hora para os voluntários do app.
-      </Text>
+      <CabecalhoTela titulo="Nova ação" subtitulo="Ela aparece na hora para os voluntários do app." />
 
       <CampoTexto
         rotulo="Título"

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { FlatList, ScrollView, Text, TextInput, View } from 'react-native';
 
+import { CabecalhoTela } from '@/components/cabecalho-tela';
 import { CartaoAcao } from '@/components/cartao-acao';
 import { Chip } from '@/components/chip';
 import { EstadoVazio } from '@/components/estado-vazio';
@@ -27,6 +28,7 @@ export function ListaAcoes({ onAbrirAcao }: Props) {
 
   const cabecalho = (
     <View style={{ gap: 14, paddingBottom: 6 }}>
+      <CabecalhoTela titulo="Buscar" subtitulo="Ações voluntárias em Itajaí e região" />
       <View
         style={{
           flexDirection: 'row',

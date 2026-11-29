@@ -4,6 +4,7 @@ import { Pressable, ScrollView, Text, View } from 'react-native';
 import { Avatar } from '@/components/avatar';
 import { Aviso } from '@/components/aviso';
 import { Botao } from '@/components/botao';
+import { CabecalhoTela } from '@/components/cabecalho-tela';
 import { CampoTexto } from '@/components/campo-texto';
 import { Grupo } from '@/components/grupo';
 import { ICONES, Icone, type NomeIcone } from '@/components/icone';
@@ -81,7 +82,8 @@ export function TelaPerfil({ onSair }: Props) {
       contentInsetAdjustmentBehavior="automatic"
       keyboardShouldPersistTaps="handled"
       contentContainerStyle={{ padding: 16, gap: 28, paddingBottom: 48 }}>
-      <View style={{ alignItems: 'center', gap: 10, paddingTop: 8 }}>
+      <CabecalhoTela titulo={ehOng ? 'Conta' : 'Perfil'} />
+      <View style={{ alignItems: 'center', gap: 10 }}>
         <Avatar nome={nomeExibido} tamanho={76} />
         <View style={{ alignItems: 'center', gap: 2 }}>
           <Text style={{ color: cores.texto, fontSize: 22, fontWeight: '700', letterSpacing: -0.4 }}>{nomeExibido}</Text>

@@ -5,11 +5,11 @@ import { useCores } from '@/hooks/use-cores';
 
 type OpcoesDaPilha = NonNullable<ComponentProps<typeof Stack>['screenOptions']>;
 
-/** Cabeçalho padrão de cada aba: título grande na tela inicial e cores do app. */
+/** Cabeçalho das telas internas (detalhe, presença, certificado). As telas principais têm o próprio título. */
 export function useOpcoesDaPilha(): OpcoesDaPilha {
   const cores = useCores();
   return {
-    headerLargeTitleEnabled: true,
+    headerLargeTitleEnabled: false,
     headerShadowVisible: false,
     headerLargeTitleShadowVisible: false,
     headerStyle: { backgroundColor: cores.fundo },

@@ -1,6 +1,8 @@
 import { Pressable, ScrollView, Text, View } from 'react-native';
 
 import { BlocoData } from '@/components/bloco-data';
+import { CabecalhoTela } from '@/components/cabecalho-tela';
+import { Marca } from '@/components/marca';
 import { EstadoVazio } from '@/components/estado-vazio';
 import { ICONES } from '@/components/icone';
 import { Selo } from '@/components/selo';
@@ -89,6 +91,11 @@ export function PainelOng({ onAbrirAcao }: Props) {
       style={{ backgroundColor: cores.fundo }}
       contentInsetAdjustmentBehavior="automatic"
       contentContainerStyle={{ padding: 16, gap: 28, paddingBottom: 48 }}>
+      <CabecalhoTela
+        esquerda={<Marca />}
+        sobretitulo={estado.ongs.find((o) => o.id === estado.ongId)?.nome}
+        titulo="Painel"
+      />
       <View style={{ gap: 10 }}>
         <TituloSecao texto="Próximas ações" detalhe={proximas.length > 0 ? String(proximas.length) : undefined} />
         {proximas.length === 0 ? (

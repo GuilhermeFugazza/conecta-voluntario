@@ -1,5 +1,6 @@
 import { Pressable, ScrollView, Text, View } from 'react-native';
 
+import { CabecalhoTela } from '@/components/cabecalho-tela';
 import { EstadoVazio } from '@/components/estado-vazio';
 import { Grupo } from '@/components/grupo';
 import { ICONES, Icone } from '@/components/icone';
@@ -22,7 +23,11 @@ export function MinhasHoras({ onAbrirCertificado }: Props) {
 
   if (quantidade === 0) {
     return (
-      <ScrollView style={{ backgroundColor: cores.fundo }} contentInsetAdjustmentBehavior="automatic">
+      <ScrollView
+        style={{ backgroundColor: cores.fundo }}
+        contentInsetAdjustmentBehavior="automatic"
+        contentContainerStyle={{ padding: 16 }}>
+        <CabecalhoTela titulo="Suas horas" />
         <EstadoVazio
           icone={ICONES.certificado}
           titulo="Você ainda não tem horas registradas"
@@ -37,6 +42,7 @@ export function MinhasHoras({ onAbrirCertificado }: Props) {
       style={{ backgroundColor: cores.fundo }}
       contentInsetAdjustmentBehavior="automatic"
       contentContainerStyle={{ padding: 16, gap: 28, paddingBottom: 48 }}>
+      <CabecalhoTela titulo="Suas horas" />
       <View
         style={{
           backgroundColor: cores.superficie,
