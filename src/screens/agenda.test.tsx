@@ -23,6 +23,18 @@ describe('agenda do voluntário', () => {
     expect(onConfirmarPresenca).toHaveBeenCalledWith('acao-limpeza-brava');
   });
 
+  it('destaca a próxima ação com quanto tempo falta para começar', async () => {
+    await renderComApp(<Agenda {...props} />);
+    expect(screen.getByText('Próxima ação')).toBeOnTheScreen();
+    expect(screen.getByText('Começa em 23 min')).toBeOnTheScreen();
+  });
+
+  it('mostra o total de horas já feitas', async () => {
+    await renderComApp(<Agenda {...props} />);
+    expect(screen.getByText('7h30')).toBeOnTheScreen();
+    expect(screen.getByText('horas voluntárias')).toBeOnTheScreen();
+  });
+
   it('mostra um convite quando a agenda está vazia', async () => {
     const onExplorar = jest.fn();
     const estado = { ...criarEstadoInicial(AGORA_PADRAO), perfil: 'voluntario' as const, inscricoes: [] };

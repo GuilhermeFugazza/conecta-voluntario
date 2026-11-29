@@ -1,0 +1,347 @@
+FAIL src/dominio/acoes.test.ts
+  ● contagemRegressiva › mostra os minutos que faltam quando começa em menos de 1 hora
+
+    TypeError: (0 , _acoes.contagemRegressiva) is not a function
+
+    [0m [90m 114 |[39m
+     [90m 115 |[39m   it([32m'mostra os minutos que faltam quando começa em menos de 1 hora'[39m[33m,[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m 116 |[39m     expect(contagemRegressiva(acao[33m,[39m [36mnew[39m [33mDate[39m([35m2026[39m[33m,[39m [35m11[39m[33m,[39m [35m5[39m[33m,[39m [35m8[39m[33m,[39m [35m37[39m)))[33m.[39mtoBe([32m'Começa em 23 min'[39m)[33m;[39m
+     [90m     |[39m                              [31m[1m^[22m[39m
+     [90m 117 |[39m   })[33m;[39m
+     [90m 118 |[39m
+     [90m 119 |[39m   it([32m'mostra horas e minutos quando começa ainda hoje'[39m[33m,[39m () [33m=>[39m {[0m
+
+      at Object.<anonymous> (src/dominio/acoes.test.ts:116:30)
+
+  ● contagemRegressiva › mostra horas e minutos quando começa ainda hoje
+
+    TypeError: (0 , _acoes.contagemRegressiva) is not a function
+
+    [0m [90m 118 |[39m
+     [90m 119 |[39m   it([32m'mostra horas e minutos quando começa ainda hoje'[39m[33m,[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m 120 |[39m     expect(contagemRegressiva(acao[33m,[39m [36mnew[39m [33mDate[39m([35m2026[39m[33m,[39m [35m11[39m[33m,[39m [35m5[39m[33m,[39m [35m6[39m[33m,[39m [35m45[39m)))[33m.[39mtoBe([32m'Começa em 2h15'[39m)[33m;[39m
+     [90m     |[39m                              [31m[1m^[22m[39m
+     [90m 121 |[39m   })[33m;[39m
+     [90m 122 |[39m
+     [90m 123 |[39m   it([32m'avisa quando a ação já está acontecendo'[39m[33m,[39m () [33m=>[39m {[0m
+
+      at Object.<anonymous> (src/dominio/acoes.test.ts:120:30)
+
+  ● contagemRegressiva › avisa quando a ação já está acontecendo
+
+    TypeError: (0 , _acoes.contagemRegressiva) is not a function
+
+    [0m [90m 122 |[39m
+     [90m 123 |[39m   it([32m'avisa quando a ação já está acontecendo'[39m[33m,[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m 124 |[39m     expect(contagemRegressiva(acao[33m,[39m [36mnew[39m [33mDate[39m([35m2026[39m[33m,[39m [35m11[39m[33m,[39m [35m5[39m[33m,[39m [35m10[39m[33m,[39m [35m0[39m)))[33m.[39mtoBe([32m'Acontecendo agora'[39m)[33m;[39m
+     [90m     |[39m                              [31m[1m^[22m[39m
+     [90m 125 |[39m   })[33m;[39m
+     [90m 126 |[39m
+     [90m 127 |[39m   it([32m'não mostra contagem quando faltam 24 horas ou mais'[39m[33m,[39m () [33m=>[39m {[0m
+
+      at Object.<anonymous> (src/dominio/acoes.test.ts:124:30)
+
+  ● contagemRegressiva › não mostra contagem quando faltam 24 horas ou mais
+
+    TypeError: (0 , _acoes.contagemRegressiva) is not a function
+
+    [0m [90m 126 |[39m
+     [90m 127 |[39m   it([32m'não mostra contagem quando faltam 24 horas ou mais'[39m[33m,[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m 128 |[39m     expect(contagemRegressiva(acao[33m,[39m [36mnew[39m [33mDate[39m([35m2026[39m[33m,[39m [35m11[39m[33m,[39m [35m4[39m[33m,[39m [35m9[39m[33m,[39m [35m0[39m)))[33m.[39mtoBeNull()[33m;[39m
+     [90m     |[39m                              [31m[1m^[22m[39m
+     [90m 129 |[39m   })[33m;[39m
+     [90m 130 |[39m
+     [90m 131 |[39m   it([32m'não mostra contagem depois que a ação termina'[39m[33m,[39m () [33m=>[39m {[0m
+
+      at Object.<anonymous> (src/dominio/acoes.test.ts:128:30)
+
+  ● contagemRegressiva › não mostra contagem depois que a ação termina
+
+    TypeError: (0 , _acoes.contagemRegressiva) is not a function
+
+    [0m [90m 130 |[39m
+     [90m 131 |[39m   it([32m'não mostra contagem depois que a ação termina'[39m[33m,[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m 132 |[39m     expect(contagemRegressiva(acao[33m,[39m [36mnew[39m [33mDate[39m([35m2026[39m[33m,[39m [35m11[39m[33m,[39m [35m5[39m[33m,[39m [35m12[39m[33m,[39m [35m0[39m)))[33m.[39mtoBeNull()[33m;[39m
+     [90m     |[39m                              [31m[1m^[22m[39m
+     [90m 133 |[39m   })[33m;[39m
+     [90m 134 |[39m })[33m;[39m
+     [90m 135 |[39m[0m
+
+      at Object.<anonymous> (src/dominio/acoes.test.ts:132:30)
+
+FAIL src/screens/agenda.test.tsx
+  ● agenda do voluntário › destaca a próxima ação com quanto tempo falta para começar
+
+    Unable to find an element with text: Próxima ação
+
+    [36m<RCTScrollView>[39m
+      [36m<View>[39m
+        [36m<View>[39m
+          [36m<Text>[39m
+            [0mSuas próximas ações. Você recebe um lembrete antes de cada uma.[0m
+          [36m</Text>[39m
+        [36m</View>[39m
+        [36m<View>[39m
+          [36m<View>[39m
+            [36m<View[39m
+              [33maccessibilityLabel[39m=[32m"Mutirão de limpeza na Praia Brava, Associação Mar Limpo, Hoje · 10:30"[39m
+              [33maccessibilityRole[39m=[32m"button"[39m
+              [33maccessible[39m=[32m{true}[39m
+            [36m>[39m
+              [36m<View>[39m
+                [36m<View>[39m
+                  [36m<Text>[39m
+                    [0mMeio ambiente[0m
+                  [36m</Text>[39m
+                [36m</View>[39m
+                [36m<View>[39m
+                  [36m<View>[39m
+                    [36m<Text>[39m
+                      [0mInscrito[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                  [36m<View>[39m
+                    [36m<Text>[39m
+                      [0m8 vagas[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+              [36m</View>[39m
+              [36m<View>[39m
+                [36m<Text>[39m
+                  [0mMutirão de limpeza na Praia Brava[0m
+                [36m</Text>[39m
+                [36m<Text>[39m
+                  [0mAssociação Mar Limpo[0m
+                [36m</Text>[39m
+              [36m</View>[39m
+              [36m<View>[39m
+                [36m<View>[39m
+                  [36m<Text>[39m
+                    [0mHoje · 10:30[0m
+                  [36m</Text>[39m
+                [36m</View>[39m
+                [36m<View>[39m
+                  [36m<Text>[39m
+                    [0mPraia Brava, Itajaí[0m
+                  [36m</Text>[39m
+                [36m</View>[39m
+              [36m</View>[39m
+            [36m</View>[39m
+            [36m<View[39m
+              [33maccessibilityLabel[39m=[32m"Confirmar presença"[39m
+              [33maccessibilityRole[39m=[32m"button"[39m
+              [33maccessible[39m=[32m{true}[39m
+            [36m>[39m
+              [36m<View>[39m
+                [36m<Text>[39m
+                  [0mConfirmar presença[0m
+                [36m</Text>[39m
+              [36m</View>[39m
+            [36m</View>[39m
+          [36m</View>[39m
+        [36m</View>[39m
+        [36m<View>[39m
+          [36m<View>[39m
+            [36m<View[39m
+              [33maccessibilityLabel[39m=[32m"Feira de adoção de cães e gatos, Projeto Patas Amigas, sáb., 05/12 · 09:00"[39m
+              [33maccessibilityRole[39m=[32m"button"[39m
+              [33maccessible[39m=[32m{true}[39m
+            [36m>[39m
+              [36m<View>[39m
+                [36m<View>[39m
+                  [36m<Text>[39m
+                    [0mAnimais[0m
+                  [36m</Text>[39m
+                [36m</View>[39m
+                [36m<View>[39m
+                  [36m<View>[39m
+                    [36m<Text>[39m
+                      [0mInscrito[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                  [36m<View>[39m
+                    [36m<Text>[39m
+                      [0m4 vagas[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+              [36m</View>[39m
+              [36m<View>[39m
+                [36m<Text>[39m
+                  [0mFeira de adoção de cães e gatos[0m
+                [36m</Text>[39m
+                [36m<Text>[39m
+                  [0mProjeto Patas Amigas[0m
+                [36m</Text>[39m
+              [36m</View>[39m
+              [36m<View>[39m
+                [36m<View>[39m
+                  [36m<Text>[39m
+                    [0msáb., 05/12 · 09:00[0m
+                  [36m</Text>[39m
+                [36m</View>[39m
+                [36m<View>[39m
+                  [36m<Text>[39m
+                    [0mPraça Vidal Ramos, Centro[0m
+                  [36m</Text>[39m
+                [36m</View>[39m
+              [36m</View>[39m
+            [36m</View>[39m
+          [36m</View>[39m
+        [36m</View>[39m
+      [36m</View>[39m
+    [36m</RCTScrollView>[39m
+
+    [0m [90m 26 |[39m   it([32m'destaca a próxima ação com quanto tempo falta para começar'[39m[33m,[39m [36masync[39m () [33m=>[39m {
+     [90m 27 |[39m     [36mawait[39m renderComApp([33m<[39m[33mAgenda[39m {[33m...[39mprops} [33m/[39m[33m>[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 28 |[39m     expect(screen[33m.[39mgetByText([32m'Próxima ação'[39m))[33m.[39mtoBeOnTheScreen()[33m;[39m
+     [90m    |[39m                   [31m[1m^[22m[39m
+     [90m 29 |[39m     expect(screen[33m.[39mgetByText([32m'Começa em 23 min'[39m))[33m.[39mtoBeOnTheScreen()[33m;[39m
+     [90m 30 |[39m   })[33m;[39m
+     [90m 31 |[39m[0m
+
+      at Object.getByText (src/screens/agenda.test.tsx:28:19)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● agenda do voluntário › mostra o total de horas já feitas
+
+    Unable to find an element with text: 7h30
+
+    [36m<RCTScrollView>[39m
+      [36m<View>[39m
+        [36m<View>[39m
+          [36m<Text>[39m
+            [0mSuas próximas ações. Você recebe um lembrete antes de cada uma.[0m
+          [36m</Text>[39m
+        [36m</View>[39m
+        [36m<View>[39m
+          [36m<View>[39m
+            [36m<View[39m
+              [33maccessibilityLabel[39m=[32m"Mutirão de limpeza na Praia Brava, Associação Mar Limpo, Hoje · 10:30"[39m
+              [33maccessibilityRole[39m=[32m"button"[39m
+              [33maccessible[39m=[32m{true}[39m
+            [36m>[39m
+              [36m<View>[39m
+                [36m<View>[39m
+                  [36m<Text>[39m
+                    [0mMeio ambiente[0m
+                  [36m</Text>[39m
+                [36m</View>[39m
+                [36m<View>[39m
+                  [36m<View>[39m
+                    [36m<Text>[39m
+                      [0mInscrito[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                  [36m<View>[39m
+                    [36m<Text>[39m
+                      [0m8 vagas[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+              [36m</View>[39m
+              [36m<View>[39m
+                [36m<Text>[39m
+                  [0mMutirão de limpeza na Praia Brava[0m
+                [36m</Text>[39m
+                [36m<Text>[39m
+                  [0mAssociação Mar Limpo[0m
+                [36m</Text>[39m
+              [36m</View>[39m
+              [36m<View>[39m
+                [36m<View>[39m
+                  [36m<Text>[39m
+                    [0mHoje · 10:30[0m
+                  [36m</Text>[39m
+                [36m</View>[39m
+                [36m<View>[39m
+                  [36m<Text>[39m
+                    [0mPraia Brava, Itajaí[0m
+                  [36m</Text>[39m
+                [36m</View>[39m
+              [36m</View>[39m
+            [36m</View>[39m
+            [36m<View[39m
+              [33maccessibilityLabel[39m=[32m"Confirmar presença"[39m
+              [33maccessibilityRole[39m=[32m"button"[39m
+              [33maccessible[39m=[32m{true}[39m
+            [36m>[39m
+              [36m<View>[39m
+                [36m<Text>[39m
+                  [0mConfirmar presença[0m
+                [36m</Text>[39m
+              [36m</View>[39m
+            [36m</View>[39m
+          [36m</View>[39m
+        [36m</View>[39m
+        [36m<View>[39m
+          [36m<View>[39m
+            [36m<View[39m
+              [33maccessibilityLabel[39m=[32m"Feira de adoção de cães e gatos, Projeto Patas Amigas, sáb., 05/12 · 09:00"[39m
+              [33maccessibilityRole[39m=[32m"button"[39m
+              [33maccessible[39m=[32m{true}[39m
+            [36m>[39m
+              [36m<View>[39m
+                [36m<View>[39m
+                  [36m<Text>[39m
+                    [0mAnimais[0m
+                  [36m</Text>[39m
+                [36m</View>[39m
+                [36m<View>[39m
+                  [36m<View>[39m
+                    [36m<Text>[39m
+                      [0mInscrito[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                  [36m<View>[39m
+                    [36m<Text>[39m
+                      [0m4 vagas[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+              [36m</View>[39m
+              [36m<View>[39m
+                [36m<Text>[39m
+                  [0mFeira de adoção de cães e gatos[0m
+                [36m</Text>[39m
+                [36m<Text>[39m
+                  [0mProjeto Patas Amigas[0m
+                [36m</Text>[39m
+              [36m</View>[39m
+              [36m<View>[39m
+                [36m<View>[39m
+                  [36m<Text>[39m
+                    [0msáb., 05/12 · 09:00[0m
+                  [36m</Text>[39m
+                [36m</View>[39m
+                [36m<View>[39m
+                  [36m<Text>[39m
+                    [0mPraça Vidal Ramos, Centro[0m
+                  [36m</Text>[39m
+                [36m</View>[39m
+              [36m</View>[39m
+            [36m</View>[39m
+          [36m</View>[39m
+        [36m</View>[39m
+      [36m</View>[39m
+    [36m</RCTScrollView>[39m
+
+    [0m [90m 32 |[39m   it([32m'mostra o total de horas já feitas'[39m[33m,[39m [36masync[39m () [33m=>[39m {
+     [90m 33 |[39m     [36mawait[39m renderComApp([33m<[39m[33mAgenda[39m {[33m...[39mprops} [33m/[39m[33m>[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 34 |[39m     expect(screen[33m.[39mgetByText([32m'7h30'[39m))[33m.[39mtoBeOnTheScreen()[33m;[39m
+     [90m    |[39m                   [31m[1m^[22m[39m
+     [90m 35 |[39m     expect(screen[33m.[39mgetByText([32m'horas voluntárias'[39m))[33m.[39mtoBeOnTheScreen()[33m;[39m
+     [90m 36 |[39m   })[33m;[39m
+     [90m 37 |[39m[0m
+
+      at Object.getByText (src/screens/agenda.test.tsx:34:19)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+Test Suites: 2 failed, 2 total
+Tests:       7 failed, 14 passed, 21 total
+Snapshots:   0 total
+Time:        2.429 s, estimated 18 s
+Ran all test suites matching src/dominio/acoes.test.ts|src/screens/agenda.test.tsx.

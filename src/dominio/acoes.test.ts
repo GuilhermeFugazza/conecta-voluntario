@@ -1,6 +1,13 @@
 import { umaAcao, umaInscricao } from '@/testes/fabricas';
 
-import { filtrarAcoesDisponiveis, fimDaAcao, nomeDaCausa, situacaoDaAcao, vagasRestantes } from './acoes';
+import {
+  contagemRegressiva,
+  filtrarAcoesDisponiveis,
+  fimDaAcao,
+  nomeDaCausa,
+  situacaoDaAcao,
+  vagasRestantes,
+} from './acoes';
 
 const ongs = [
   { id: 'ong-1', nome: 'Associação Mar Limpo', cidade: 'Itajaí' },
@@ -99,5 +106,29 @@ describe('nomeDaCausa', () => {
   it('traduz o identificador para o texto da tela', () => {
     expect(nomeDaCausa('meio-ambiente')).toBe('Meio ambiente');
     expect(nomeDaCausa('assistencia-social')).toBe('Assistência social');
+  });
+});
+
+describe('contagemRegressiva', () => {
+  const acao = umaAcao({ inicio: new Date(2026, 11, 5, 9, 0).toISOString(), duracaoMin: 180 });
+
+  it('mostra os minutos que faltam quando começa em menos de 1 hora', () => {
+    expect(contagemRegressiva(acao, new Date(2026, 11, 5, 8, 37))).toBe('Começa em 23 min');
+  });
+
+  it('mostra horas e minutos quando começa ainda hoje', () => {
+    expect(contagemRegressiva(acao, new Date(2026, 11, 5, 6, 45))).toBe('Começa em 2h15');
+  });
+
+  it('avisa quando a ação já está acontecendo', () => {
+    expect(contagemRegressiva(acao, new Date(2026, 11, 5, 10, 0))).toBe('Acontecendo agora');
+  });
+
+  it('não mostra contagem quando faltam 24 horas ou mais', () => {
+    expect(contagemRegressiva(acao, new Date(2026, 11, 4, 9, 0))).toBeNull();
+  });
+
+  it('não mostra contagem depois que a ação termina', () => {
+    expect(contagemRegressiva(acao, new Date(2026, 11, 5, 12, 0))).toBeNull();
   });
 });
