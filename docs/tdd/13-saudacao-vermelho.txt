@@ -1,0 +1,204 @@
+FAIL src/dominio/formatacao.test.ts
+  ● saudacao › diz bom dia de manhã
+
+    TypeError: (0 , _formatacao.saudacao) is not a function
+
+    [0m [90m 68 |[39m describe([32m'saudacao'[39m[33m,[39m () [33m=>[39m {
+     [90m 69 |[39m   it([32m'diz bom dia de manhã'[39m[33m,[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m 70 |[39m     expect(saudacao([36mnew[39m [33mDate[39m([35m2026[39m[33m,[39m [35m11[39m[33m,[39m [35m1[39m[33m,[39m [35m7[39m[33m,[39m [35m30[39m)))[33m.[39mtoBe([32m'Bom dia'[39m)[33m;[39m
+     [90m    |[39m                    [31m[1m^[22m[39m
+     [90m 71 |[39m   })[33m;[39m
+     [90m 72 |[39m
+     [90m 73 |[39m   it([32m'diz boa tarde depois do meio-dia'[39m[33m,[39m () [33m=>[39m {[0m
+
+      at Object.<anonymous> (src/dominio/formatacao.test.ts:70:20)
+
+  ● saudacao › diz boa tarde depois do meio-dia
+
+    TypeError: (0 , _formatacao.saudacao) is not a function
+
+    [0m [90m 72 |[39m
+     [90m 73 |[39m   it([32m'diz boa tarde depois do meio-dia'[39m[33m,[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m 74 |[39m     expect(saudacao([36mnew[39m [33mDate[39m([35m2026[39m[33m,[39m [35m11[39m[33m,[39m [35m1[39m[33m,[39m [35m12[39m[33m,[39m [35m0[39m)))[33m.[39mtoBe([32m'Boa tarde'[39m)[33m;[39m
+     [90m    |[39m                    [31m[1m^[22m[39m
+     [90m 75 |[39m   })[33m;[39m
+     [90m 76 |[39m
+     [90m 77 |[39m   it([32m'diz boa noite a partir das 18h e de madrugada'[39m[33m,[39m () [33m=>[39m {[0m
+
+      at Object.<anonymous> (src/dominio/formatacao.test.ts:74:20)
+
+  ● saudacao › diz boa noite a partir das 18h e de madrugada
+
+    TypeError: (0 , _formatacao.saudacao) is not a function
+
+    [0m [90m 76 |[39m
+     [90m 77 |[39m   it([32m'diz boa noite a partir das 18h e de madrugada'[39m[33m,[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m 78 |[39m     expect(saudacao([36mnew[39m [33mDate[39m([35m2026[39m[33m,[39m [35m11[39m[33m,[39m [35m1[39m[33m,[39m [35m18[39m[33m,[39m [35m0[39m)))[33m.[39mtoBe([32m'Boa noite'[39m)[33m;[39m
+     [90m    |[39m                    [31m[1m^[22m[39m
+     [90m 79 |[39m     expect(saudacao([36mnew[39m [33mDate[39m([35m2026[39m[33m,[39m [35m11[39m[33m,[39m [35m1[39m[33m,[39m [35m3[39m[33m,[39m [35m0[39m)))[33m.[39mtoBe([32m'Boa noite'[39m)[33m;[39m
+     [90m 80 |[39m   })[33m;[39m
+     [90m 81 |[39m })[33m;[39m[0m
+
+      at Object.<anonymous> (src/dominio/formatacao.test.ts:78:20)
+
+  ● formatarHoje › escreve o dia da semana e a data por extenso
+
+    TypeError: (0 , _formatacao.formatarHoje) is not a function
+
+    [0m [90m 83 |[39m describe([32m'formatarHoje'[39m[33m,[39m () [33m=>[39m {
+     [90m 84 |[39m   it([32m'escreve o dia da semana e a data por extenso'[39m[33m,[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m 85 |[39m     expect(formatarHoje([36mnew[39m [33mDate[39m([35m2026[39m[33m,[39m [35m11[39m[33m,[39m [35m1[39m[33m,[39m [35m10[39m[33m,[39m [35m0[39m)))[33m.[39mtoBe([32m'terça-feira, 1 de dezembro'[39m)[33m;[39m
+     [90m    |[39m                        [31m[1m^[22m[39m
+     [90m 86 |[39m   })[33m;[39m
+     [90m 87 |[39m })[33m;[39m
+     [90m 88 |[39m[0m
+
+      at Object.<anonymous> (src/dominio/formatacao.test.ts:85:24)
+
+FAIL src/screens/agenda.test.tsx
+  ● agenda do voluntário › cumprimenta o voluntário pelo primeiro nome
+
+    Unable to find an element with text: Bom dia, Ana
+
+    [36m<RCTScrollView>[39m
+      [36m<View>[39m
+        [36m<View>[39m
+          [36m<View>[39m
+            [36m<Text>[39m
+              [0m7h30[0m
+            [36m</Text>[39m
+            [36m<Text>[39m
+              [0mhoras voluntárias[0m
+            [36m</Text>[39m
+          [36m</View>[39m
+          [36m<View />[39m
+          [36m<View>[39m
+            [36m<Text>[39m
+              [0m2[0m
+            [36m</Text>[39m
+            [36m<Text>[39m
+              [0mações agendadas[0m
+            [36m</Text>[39m
+          [36m</View>[39m
+        [36m</View>[39m
+        [36m<View>[39m
+          [36m<View>[39m
+            [36m<Text[39m
+              [33maccessibilityRole[39m=[32m"header"[39m
+            [36m>[39m
+              [0mPróxima ação[0m
+            [36m</Text>[39m
+          [36m</View>[39m
+          [36m<View>[39m
+            [36m<View[39m
+              [33maccessibilityLabel[39m=[32m"Mutirão de limpeza na Praia Brava, Hoje · 10:30"[39m
+              [33maccessibilityRole[39m=[32m"button"[39m
+              [33maccessible[39m=[32m{true}[39m
+            [36m>[39m
+              [36m<View>[39m
+                [36m<View>[39m
+                  [36m<View />[39m
+                  [36m<Text>[39m
+                    [0mMeio ambiente[0m
+                  [36m</Text>[39m
+                [36m</View>[39m
+                [36m<View>[39m
+                  [36m<View />[39m
+                  [36m<Text>[39m
+                    [0mComeça em 23 min[0m
+                  [36m</Text>[39m
+                [36m</View>[39m
+              [36m</View>[39m
+              [36m<View>[39m
+                [36m<Text>[39m
+                  [0mMutirão de limpeza na Praia Brava[0m
+                [36m</Text>[39m
+                [36m<Text>[39m
+                  [0mAssociação Mar Limpo[0m
+                [36m</Text>[39m
+              [36m</View>[39m
+              [36m<View>[39m
+                [36m<View>[39m
+                  [36m<Text>[39m
+                    [0mHoje · 10:30[0m
+                  [36m</Text>[39m
+                [36m</View>[39m
+                [36m<View>[39m
+                  [36m<Text>[39m
+                    [0mPraia Brava[0m
+                  [36m</Text>[39m
+                [36m</View>[39m
+              [36m</View>[39m
+            [36m</View>[39m
+            [36m<View>[39m
+              [36m<View[39m
+                [33maccessibilityLabel[39m=[32m"Confirmar presença"[39m
+                [33maccessibilityRole[39m=[32m"button"[39m
+                [33maccessible[39m=[32m{true}[39m
+              [36m>[39m
+                [36m<View>[39m
+                  [36m<Text>[39m
+                    [0mConfirmar presença[0m
+                  [36m</Text>[39m
+                [36m</View>[39m
+              [36m</View>[39m
+            [36m</View>[39m
+          [36m</View>[39m
+        [36m</View>[39m
+        [36m<View>[39m
+          [36m<View>[39m
+            [36m<Text[39m
+              [33maccessibilityRole[39m=[32m"header"[39m
+            [36m>[39m
+              [0mDepois[0m
+            [36m</Text>[39m
+          [36m</View>[39m
+          [36m<View>[39m
+            [36m<View>[39m
+              [36m<View[39m
+                [33maccessibilityLabel[39m=[32m"Feira de adoção de cães e gatos, sáb., 05/12 · 09:00"[39m
+                [33maccessibilityRole[39m=[32m"button"[39m
+                [33maccessible[39m=[32m{true}[39m
+              [36m>[39m
+                [36m<View[39m
+                  [33maccessible[39m=[32m{false}[39m
+                [36m>[39m
+                  [36m<Text>[39m
+                    [0mDEZ[0m
+                  [36m</Text>[39m
+                  [36m<Text>[39m
+                    [0m5[0m
+                  [36m</Text>[39m
+                [36m</View>[39m
+                [36m<View>[39m
+                  [36m<Text>[39m
+                    [0mFeira de adoção de cães e gatos[0m
+                  [36m</Text>[39m
+                  [36m<Text>[39m
+                    [0m09:00 · Projeto Patas Amigas[0m
+                  [36m</Text>[39m
+                [36m</View>[39m
+              [36m</View>[39m
+            [36m</View>[39m
+          [36m</View>[39m
+        [36m</View>[39m
+      [36m</View>[39m
+    [36m</RCTScrollView>[39m
+
+    [0m [90m 31 |[39m     }[33m;[39m
+     [90m 32 |[39m     [36mawait[39m renderComApp([33m<[39m[33mAgenda[39m {[33m...[39mprops} [33m/[39m[33m>[39m[33m,[39m { estado })[33m;[39m
+    [31m[1m>[22m[39m[90m 33 |[39m     expect(screen[33m.[39mgetByText([32m'Bom dia, Ana'[39m))[33m.[39mtoBeOnTheScreen()[33m;[39m
+     [90m    |[39m                   [31m[1m^[22m[39m
+     [90m 34 |[39m     expect(screen[33m.[39mgetByText([32m'terça-feira, 1 de dezembro'[39m))[33m.[39mtoBeOnTheScreen()[33m;[39m
+     [90m 35 |[39m   })[33m;[39m
+     [90m 36 |[39m[0m
+
+      at Object.getByText (src/screens/agenda.test.tsx:33:19)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+Test Suites: 2 failed, 2 total
+Tests:       5 failed, 14 passed, 19 total
+Snapshots:   0 total
+Time:        2.368 s, estimated 5 s
+Ran all test suites matching src/dominio/formatacao.test.ts|src/screens/agenda.test.tsx.

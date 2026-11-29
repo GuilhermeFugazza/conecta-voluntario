@@ -23,6 +23,17 @@ describe('agenda do voluntário', () => {
     expect(onConfirmarPresenca).toHaveBeenCalledWith('acao-limpeza-brava');
   });
 
+  it('cumprimenta o voluntário pelo primeiro nome', async () => {
+    const estado = {
+      ...criarEstadoInicial(AGORA_PADRAO),
+      perfil: 'voluntario' as const,
+      voluntario: { id: 'vol-eu', nome: 'Ana Souza' },
+    };
+    await renderComApp(<Agenda {...props} />, { estado });
+    expect(screen.getByText('Bom dia, Ana')).toBeOnTheScreen();
+    expect(screen.getByText('terça-feira, 1 de dezembro')).toBeOnTheScreen();
+  });
+
   it('destaca a próxima ação com quanto tempo falta para começar', async () => {
     await renderComApp(<Agenda {...props} />);
     expect(screen.getByText('Próxima ação')).toBeOnTheScreen();

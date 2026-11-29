@@ -5,7 +5,9 @@ import {
   formatarDataLonga,
   formatarDiaRelativo,
   formatarDuracao,
+  formatarHoje,
   formatarHora,
+  saudacao,
 } from './formatacao';
 
 // 05/12/2026 é um sábado
@@ -60,5 +62,26 @@ describe('máscaras dos campos do formulário', () => {
     expect(aplicarMascaraHora('09')).toBe('09');
     expect(aplicarMascaraHora('0930')).toBe('09:30');
     expect(aplicarMascaraHora('9a3')).toBe('93');
+  });
+});
+
+describe('saudacao', () => {
+  it('diz bom dia de manhã', () => {
+    expect(saudacao(new Date(2026, 11, 1, 7, 30))).toBe('Bom dia');
+  });
+
+  it('diz boa tarde depois do meio-dia', () => {
+    expect(saudacao(new Date(2026, 11, 1, 12, 0))).toBe('Boa tarde');
+  });
+
+  it('diz boa noite a partir das 18h e de madrugada', () => {
+    expect(saudacao(new Date(2026, 11, 1, 18, 0))).toBe('Boa noite');
+    expect(saudacao(new Date(2026, 11, 1, 3, 0))).toBe('Boa noite');
+  });
+});
+
+describe('formatarHoje', () => {
+  it('escreve o dia da semana e a data por extenso', () => {
+    expect(formatarHoje(new Date(2026, 11, 1, 10, 0))).toBe('terça-feira, 1 de dezembro');
   });
 });
