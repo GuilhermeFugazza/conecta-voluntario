@@ -49,3 +49,6 @@ coverage/
 AGENTS.md
 CLAUDE.md
 .claude/
+
+# nota local de passagem entre sessões, fora do repositório
+CONTINUAR.md
